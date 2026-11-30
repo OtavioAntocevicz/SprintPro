@@ -27,7 +27,7 @@ const defaultFilters: CompletedFilters = {
 }
 
 const selectClass =
-  'min-w-[7rem] rounded-lg border border-slate-200 bg-white py-1.5 pl-2 pr-7 text-sm font-medium text-slate-900 outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'
+  'min-w-[7rem] rounded-control border border-line-strong bg-surface py-1.5 pl-2 pr-7 text-sm font-medium text-ink outline-none focus:border-focus focus:ring-2 focus:ring-focus/20'
 
 function formatCompletedAt(iso?: string) {
   if (!iso) return '—'
@@ -166,29 +166,29 @@ export function CompletedPage() {
     <Layout searchPlaceholder="Buscar em concluídos...">
       <section className="mb-6">
         <h1 className="text-3xl font-semibold tracking-tight">Concluídos</h1>
-        <p className="mt-2 text-slate-500 dark:text-slate-400">
+        <p className="mt-2 text-ink-subtle">
           Histórico de tarefas finalizadas. No quadro, concluídas ficam visíveis por 24 horas.
         </p>
       </section>
 
       <section className="mb-5">
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/80 px-3 py-2 shadow-sm backdrop-blur dark:border-slate-700 dark:bg-slate-900/80">
-          <span className="px-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Filtros</span>
-          <div className="h-5 w-px bg-slate-200 dark:bg-slate-700" />
+        <div className="flex flex-wrap items-center gap-2 rounded-panel border border-line/80 bg-surface/80 px-3 py-2 shadow-sm backdrop-blur">
+          <span className="px-2 text-xs font-semibold text-ink-subtle">Filtros</span>
+          <div className="h-5 w-px bg-sunken" />
 
-          <label className="flex min-w-[12rem] flex-1 items-center gap-1.5 rounded-lg px-2">
-            <span className="text-xs text-slate-400">Título/texto</span>
+          <label className="flex min-w-[12rem] flex-1 items-center gap-1.5 rounded-control px-2">
+            <span className="text-xs text-ink-subtle">Título/texto</span>
             <input
               type="search"
               value={filters.query}
               onChange={(e) => patchFilters({ query: e.target.value })}
               placeholder="Buscar..."
-              className="w-full min-w-[8rem] rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-900 outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full min-w-[8rem] rounded-control border border-line-strong bg-surface px-2 py-1.5 text-sm text-ink outline-none focus:border-focus focus:ring-2 focus:ring-focus/20"
             />
           </label>
 
-          <label className="flex items-center gap-1.5 rounded-lg px-2">
-            <span className="text-xs text-slate-400">Categoria</span>
+          <label className="flex items-center gap-1.5 rounded-control px-2">
+            <span className="text-xs text-ink-subtle">Categoria</span>
             <select
               value={filters.label}
               onChange={(e) => patchFilters({ label: e.target.value })}
@@ -203,8 +203,8 @@ export function CompletedPage() {
             </select>
           </label>
 
-          <label className="flex items-center gap-1.5 rounded-lg px-2">
-            <span className="text-xs text-slate-400">Anotações</span>
+          <label className="flex items-center gap-1.5 rounded-control px-2">
+            <span className="text-xs text-ink-subtle">Anotações</span>
             <select
               value={filters.notes}
               onChange={(e) => patchFilters({ notes: e.target.value as NotesFilter })}
@@ -216,8 +216,8 @@ export function CompletedPage() {
             </select>
           </label>
 
-          <label className="flex items-center gap-1.5 rounded-lg px-2">
-            <span className="text-xs text-slate-400">Ordenar</span>
+          <label className="flex items-center gap-1.5 rounded-control px-2">
+            <span className="text-xs text-ink-subtle">Ordenar</span>
             <select
               value={filters.sort}
               onChange={(e) => patchFilters({ sort: e.target.value as CompletedSort })}
@@ -238,12 +238,12 @@ export function CompletedPage() {
                   setFilters(defaultFilters)
                   setHeaderQuery('')
                 }}
-                className="text-xs font-medium text-violet-600 hover:underline dark:text-violet-400"
+                className="text-xs font-medium text-ink hover:underline"
               >
                 Limpar
               </button>
             )}
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-ink-subtle">
               {filtered.length === tasks.length
                 ? `${tasks.length} concluída${tasks.length === 1 ? '' : 's'}`
                 : `${filtered.length} de ${tasks.length}`}
@@ -253,15 +253,15 @@ export function CompletedPage() {
       </section>
 
       {feedback && (
-        <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+        <p className="mb-4 rounded-control border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
           {feedback}
         </p>
       )}
 
       {loading ? (
-        <p className="text-sm text-slate-500 dark:text-slate-400">Carregando histórico...</p>
+        <p className="text-sm text-ink-subtle">Carregando histórico...</p>
       ) : filtered.length === 0 ? (
-        <div className="grid place-items-center rounded-2xl border-2 border-dashed border-slate-300 bg-white p-10 text-center text-slate-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-400">
+        <div className="grid place-items-center rounded-panel border-2 border-dashed border-line bg-surface p-10 text-center text-ink-subtle">
           <p>
             {tasks.length === 0
               ? 'Nenhuma tarefa concluída ainda.'
@@ -274,8 +274,8 @@ export function CompletedPage() {
           )}
         </div>
       ) : (
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
-          <div className="hidden grid-cols-12 gap-3 border-b border-slate-200 px-5 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500 md:grid dark:border-slate-700 dark:text-slate-400">
+        <section className="overflow-hidden rounded-panel border border-line bg-surface">
+          <div className="hidden grid-cols-12 gap-3 border-b border-line px-5 py-3 text-xs font-semibold text-ink-subtle md:grid">
             <p className="col-span-4">Tarefa</p>
             <p className="col-span-2">Categoria</p>
             <p className="col-span-2">Responsável</p>
@@ -288,7 +288,7 @@ export function CompletedPage() {
               return (
                 <li
                   key={task.id}
-                  className="grid gap-2 border-b border-slate-100 px-5 py-4 last:border-0 md:grid-cols-12 md:items-center md:gap-3 dark:border-slate-800"
+                  className="grid gap-2 border-b border-line px-5 py-4 last:border-0 md:grid-cols-12 md:items-center md:gap-3"
                 >
                   <div className="md:col-span-4">
                     <button
@@ -297,23 +297,23 @@ export function CompletedPage() {
                       className="text-left"
                       title="Ver anotações"
                     >
-                      <p className="font-medium text-slate-900 hover:text-violet-700 dark:text-slate-100 dark:hover:text-violet-300">
+                      <p className="font-medium text-ink hover:text-ink">
                         {task.title}
                       </p>
                     </button>
                     {task.priority && (
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-0.5 text-xs text-ink-subtle">
                         {taskPriorityLabel(task.priority)}
                       </p>
                     )}
                   </div>
-                  <p className="text-sm text-slate-600 md:col-span-2 dark:text-slate-300">
+                  <p className="text-sm text-ink-muted md:col-span-2">
                     {task.label || '—'}
                   </p>
-                  <p className="text-sm text-slate-600 md:col-span-2 dark:text-slate-300">
+                  <p className="text-sm text-ink-muted md:col-span-2">
                     {task.assigneeName || '—'}
                   </p>
-                  <p className="text-sm text-slate-500 md:col-span-2 dark:text-slate-400">
+                  <p className="text-sm text-ink-subtle md:col-span-2">
                     {formatCompletedAt(task.completedAt)}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 md:col-span-2 md:justify-end">
@@ -321,10 +321,10 @@ export function CompletedPage() {
                       type="button"
                       onClick={() => setNotesTask(task)}
                       title={hasNotes ? 'Ver anotações' : 'Adicionar anotações'}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                      className={`rounded-control border px-3 py-1.5 text-xs font-medium ${
                         hasNotes
-                          ? 'border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-900 dark:bg-violet-950 dark:text-violet-300'
-                          : 'border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800'
+                          ? 'border-line-strong bg-sunken text-ink'
+                          : 'border-line text-ink-muted hover:bg-canvas'
                       }`}
                     >
                       Anotações
@@ -334,7 +334,7 @@ export function CompletedPage() {
                         type="button"
                         disabled={deletingId === task.id}
                         onClick={() => void onDelete(task)}
-                        className="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 disabled:opacity-60 dark:bg-red-950 dark:text-red-400"
+                        className="rounded-control bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 disabled:opacity-60 dark:bg-red-950 dark:text-red-400"
                       >
                         {deletingId === task.id ? 'Excluindo...' : 'Excluir'}
                       </button>

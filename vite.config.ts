@@ -26,8 +26,8 @@ export default defineConfig({
         name: 'SprintPro',
         short_name: 'SprintPro',
         description: 'SaaS de gestão colaborativa de tarefas',
-        theme_color: '#0f172a',
-        background_color: '#f5f7fb',
+        theme_color: '#1b1c1e',
+        background_color: '#f1f1ef',
         display: 'standalone',
         start_url: '/dashboard',
         icons: [

@@ -101,7 +101,7 @@ export function TaskNotesModal({ task, open, onClose, onNotesCountChange }: Prop
       onClose={onClose}
       size="md"
       title="Anotações"
-      description={<span className="font-medium text-slate-700 dark:text-slate-300">{taskTitle}</span>}
+      description={<span className="font-medium text-ink-muted">{taskTitle}</span>}
       footer={
         <button type="button" onClick={onClose} className={buttonClass.secondary}>
           Fechar
@@ -109,9 +109,9 @@ export function TaskNotesModal({ task, open, onClose, onNotesCountChange }: Prop
       }
     >
       {taskDescription && (
-        <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Descrição</p>
-          <p className="mt-1 whitespace-pre-wrap text-sm text-slate-600 dark:text-slate-300">{taskDescription}</p>
+        <div className="mb-4 rounded-control border border-line bg-canvas p-3">
+          <p className="text-xs font-medium text-ink-subtle">Descrição</p>
+          <p className="mt-1 whitespace-pre-wrap text-sm text-ink-muted">{taskDescription}</p>
         </div>
       )}
 
@@ -134,7 +134,7 @@ export function TaskNotesModal({ task, open, onClose, onNotesCountChange }: Prop
           className={inputClass}
         />
         <div className="mt-2 flex items-center justify-between gap-2">
-          <span className="text-xs text-slate-400">Ctrl+Enter para adicionar</span>
+          <span className="text-xs text-ink-subtle">Ctrl+Enter para adicionar</span>
           <button
             type="button"
             onClick={() => void onAdd()}
@@ -148,23 +148,23 @@ export function TaskNotesModal({ task, open, onClose, onNotesCountChange }: Prop
 
       {error && <p className="mb-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
 
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Histórico</p>
+      <p className="mb-2 text-xs font-semibold text-ink-subtle">Histórico</p>
       {loading ? (
-        <p className="text-sm text-slate-500 dark:text-slate-400">Carregando anotações...</p>
+        <p className="text-sm text-ink-subtle">Carregando anotações...</p>
       ) : notes.length === 0 ? (
-        <p className="text-sm text-slate-500 dark:text-slate-400">Nenhuma anotação registrada ainda.</p>
+        <p className="text-sm text-ink-subtle">Nenhuma anotação registrada ainda.</p>
       ) : (
         <ul className="space-y-3">
           {notes.map((note) => (
             <li
               key={note.id}
-              className="flex gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800"
+              className="flex gap-3 rounded-control border border-line bg-canvas p-3"
             >
               <Avatar name={note.authorName} size="md" />
               <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between gap-2 text-xs text-ink-subtle">
                   <span>
-                    <strong className="font-semibold text-slate-700 dark:text-slate-200">{note.authorName}</strong> ·{' '}
+                    <strong className="font-semibold text-ink-muted">{note.authorName}</strong> ·{' '}
                     {formatNoteDate(note.createdAt)}
                   </span>
                   {canDeleteNote(note) && (
@@ -178,7 +178,7 @@ export function TaskNotesModal({ task, open, onClose, onNotesCountChange }: Prop
                     </button>
                   )}
                 </div>
-                <p className="mt-1 whitespace-pre-wrap text-sm text-slate-700 dark:text-slate-200">{note.content}</p>
+                <p className="mt-1 whitespace-pre-wrap text-sm text-ink-muted">{note.content}</p>
               </div>
             </li>
           ))}

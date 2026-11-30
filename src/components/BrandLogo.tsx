@@ -23,10 +23,10 @@ export function BrandLogo({ size = 'md', showWordmark = true, className = '' }: 
         src="/logo.svg"
         alt=""
         aria-hidden="true"
-        className={`${sizes[size]} shrink-0 rounded-[22%] shadow-sm`}
+        className={`${sizes[size]} shrink-0 rounded-[22%] dark:ring-1 dark:ring-line`}
       />
       {showWordmark && (
-        <span className={`font-bold text-violet-600 dark:text-violet-400 ${wordmarkSizes[size]}`}>
+        <span className={`font-bold text-ink ${wordmarkSizes[size]}`}>
           SprintPro
         </span>
       )}

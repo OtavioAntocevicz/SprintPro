@@ -1,11 +1,80 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *, [data-theme=dark] &, [data-theme=dark] *));
 
-/* Tokens de cor do app (usar como bg-app, bg-sidebar, bg-column). */
+/*
+ * Identidade visual "grafite e papel".
+ * Cor só onde ela significa algo (prioridade, prazo, favorito, online, perigo);
+ * todo o resto é neutro. Os tokens abaixo são os valores do modo claro;
+ * o modo escuro redefine as mesmas variáveis em @layer base.
+ *
+ * Uso: bg-canvas, bg-surface, bg-sunken, bg-raised, border-line, border-line-strong,
+ * text-ink, text-ink-muted, text-ink-subtle, bg-primary, hover:bg-primary-hover,
+ * text-on-primary, ring-focus, rounded-control / rounded-card / rounded-panel.
+ */
 @theme {
-  --color-app: #f4f5fa;
-  --color-sidebar: #f7f8fc;
-  --color-column: #eef1f7;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Superfícies */
+  --color-canvas: #f1f1ef; /* fundo do app e da sidebar */
+  --color-surface: #ffffff; /* painéis, cards, inputs */
+  --color-sunken: #e8e8e5; /* colunas do kanban, hover, campos somente leitura */
+  --color-raised: #ffffff; /* cards sobre as colunas */
+
+  /* Linhas */
+  --color-line: #dadad6; /* bordas e divisórias */
+  --color-line-strong: #8a8c91; /* borda de input e botão secundário (3:1) */
+
+  /* Texto */
+  --color-ink: #1b1c1e; /* texto principal (17:1) */
+  --color-ink-muted: #52545a; /* texto secundário (6:1+) */
+  --color-ink-subtle: #62646a; /* legendas e placeholders (4.8:1 no pior fundo) */
+
+  /* Ação */
+  --color-primary: #1b1c1e; /* botão principal, item ativo */
+  --color-primary-hover: #36383c;
+  --color-on-primary: #ffffff;
+  --color-focus: #1b1c1e; /* anel de foco */
+
+  /* Cores funcionais: mesmos matizes de antes, um tom acima no claro para passar no WCAG */
+  --color-prio-low: #059669; /* emerald-600 */
+  --color-prio-medium: #d97706; /* amber-600 */
+  --color-prio-high: #e11d48; /* rose-600 */
+  --color-overdue: #e11d48; /* rose-600 */
+  --color-upcoming: #b45309; /* amber-700 */
+
+  /* Raios por hierarquia */
+  --radius-control: 6px; /* botões, inputs, itens de menu */
+  --radius-card: 8px; /* cards de tarefa */
+  --radius-panel: 12px; /* painéis, colunas, modais */
+}
+
+@layer base {
+  .dark,
+  [data-theme='dark'] {
+    --color-canvas: #121314;
+    --color-surface: #1a1b1d;
+    --color-sunken: #202124;
+    --color-raised: #26272a;
+    --color-line: #2e3034;
+    --color-line-strong: #6c6f75;
+    --color-ink: #ededeb;
+    --color-ink-muted: #b4b6bb;
+    --color-ink-subtle: #8e9197;
+    --color-primary: #ededeb;
+    --color-primary-hover: #d4d4d1;
+    --color-on-primary: #121314;
+    --color-focus: #ededeb;
+    --color-prio-low: #34d399; /* emerald-400 */
+    --color-prio-medium: #fbbf24; /* amber-400 */
+    --color-prio-high: #fb7185; /* rose-400 */
+    --color-overdue: #fb7185; /* rose-400 */
+    --color-upcoming: #fbbf24; /* amber-400 */
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
 }
 
 * {
@@ -13,21 +82,22 @@
 }
 
 html {
-  background: var(--color-app);
+  background: var(--color-canvas);
   overscroll-behavior: none;
 }
 
 body {
   margin: 0;
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  background: var(--color-app);
-  color: #0f172a;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  background: var(--color-canvas);
+  color: var(--color-ink);
   overscroll-behavior: none;
 }
 
-body[data-theme='dark'],
 html:has(body[data-theme='dark']) {
-  background: #020617;
+  background: #121314;
 }
 
 body,
@@ -35,7 +105,10 @@ body,
   min-height: 100vh;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Em @layer base para que utilitários como text-on-primary consigam sobrescrever. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }

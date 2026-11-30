@@ -68,12 +68,12 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
   const initials = initialsOf(appUser?.fullName || appUser?.email)
 
   const navLinkClass = (isActive: boolean) =>
-    `flex items-center rounded-lg text-sm font-medium transition-colors ${
+    `flex items-center rounded-control text-sm font-medium transition-colors ${
       collapsed ? 'justify-center px-2 py-2.5' : 'gap-3 px-3 py-2'
     } ${
       isActive
-        ? 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300'
-        : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+        ? 'bg-primary text-on-primary'
+        : 'text-ink-muted hover:bg-sunken hover:text-ink'
     }`
 
   function onSearchSubmit(event: React.FormEvent) {
@@ -85,13 +85,13 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
 
   return (
     <div
-      className={`min-h-screen bg-app text-slate-800 dark:bg-slate-950 dark:text-slate-100 ${
+      className={`min-h-screen bg-canvas text-ink ${
         theme === 'dark' ? 'dark' : ''
       }`}
     >
       <div className="flex min-h-screen">
         <aside
-          className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-slate-200 bg-sidebar transition-[width,padding] duration-200 dark:border-slate-800 dark:bg-slate-900 ${
+          className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-line bg-canvas transition-[width,padding] duration-200 ${
             collapsed ? 'w-[4.5rem] px-2 py-4' : 'w-60 p-5'
           }`}
         >
@@ -103,7 +103,7 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
                 <img
                   src="/logo.svg"
                   alt="SprintPro"
-                  className="mx-auto h-8 w-8 rounded-[22%] shadow-sm"
+                  className="mx-auto h-8 w-8 rounded-[22%] dark:ring-1 dark:ring-line"
                 />
               </Link>
             ) : (
@@ -111,7 +111,7 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
                 <Link to="/dashboard" className="inline-flex">
                   <BrandLogo size="lg" />
                 </Link>
-                <p className="truncate text-sm text-slate-500 dark:text-slate-400">
+                <p className="truncate text-sm text-ink-subtle">
                   {appUser?.organizationName ?? 'Workspace'}
                 </p>
               </div>
@@ -122,7 +122,7 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
               title={collapsed ? 'Expandir menu' : 'Recolher menu'}
               aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
               aria-expanded={!collapsed}
-              className={`grid shrink-0 place-items-center rounded-md text-slate-500 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 ${
+              className={`grid shrink-0 place-items-center rounded-md text-ink-subtle hover:bg-sunken hover:text-ink-muted ${
                 collapsed ? 'h-8 w-8' : 'h-8 w-8 self-start'
               }`}
             >
@@ -148,14 +148,14 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
         </aside>
 
         <main className="flex min-h-screen min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-10 border-b border-slate-200/80 bg-white/90 px-6 py-3 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90">
+          <header className="sticky top-0 z-10 border-b border-line/80 bg-surface/90 px-6 py-3 backdrop-blur-md">
             <div className="flex items-center gap-3">
               {showSearch ? (
                 <form onSubmit={onSearchSubmit} className="relative min-w-0 flex-1">
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"
-                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -169,7 +169,7 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={searchPlaceholder}
                     aria-label="Buscar tarefas"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-300 focus:bg-white focus:ring-2 focus:ring-violet-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-violet-500 dark:focus:bg-slate-800 dark:focus:ring-violet-950/50"
+                    className="w-full rounded-card border border-line bg-canvas py-2.5 pl-10 pr-4 text-sm text-ink outline-none transition placeholder:text-ink-subtle focus:border-focus focus:bg-surface focus:ring-2 focus:ring-focus/20"
                   />
                 </form>
               ) : (
@@ -177,7 +177,7 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
               )}
 
               <div
-                className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 sm:flex dark:border-slate-700 dark:bg-slate-800"
+                className="hidden items-center gap-2 rounded-card border border-line bg-canvas px-3 py-2 sm:flex"
                 title={
                   onlineUsers.length
                     ? `Online agora: ${onlineUsers.map((u) => u.fullName || u.email).join(', ')}`
@@ -185,7 +185,7 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
                 }
               >
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                <span className="text-xs font-medium text-ink-muted">
                   {onlineUsers.length} online
                 </span>
                 <div className="flex -space-x-1.5">
@@ -194,7 +194,7 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
                       key={user.id}
                       name={user.fullName || user.email}
                       size="sm"
-                      className="border border-white dark:border-slate-800"
+                      className="border border-surface"
                     />
                   ))}
                 </div>
@@ -205,7 +205,7 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
                 onClick={toggleTheme}
                 title={theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
                 aria-label={theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
-                className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                className="grid h-10 w-10 place-items-center rounded-card border border-line bg-surface text-ink-muted transition hover:bg-canvas"
               >
                 {theme === 'dark' ? (
                   <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -219,34 +219,34 @@ export function Layout({ searchPlaceholder = 'Buscar tarefas...', showSearch = t
                 )}
               </button>
 
-              <div className="border-l border-slate-200 pl-3 dark:border-slate-700">
+              <div className="border-l border-line pl-3">
                 <DropdownMenu
                   triggerLabel="Menu da conta"
-                  triggerClassName="flex items-center gap-2.5 rounded-xl py-1 pl-2 pr-1 text-left transition hover:bg-slate-100 dark:hover:bg-slate-800"
+                  triggerClassName="flex items-center gap-2.5 rounded-card py-1 pl-2 pr-1 text-left transition hover:bg-sunken"
                   trigger={
                     <>
                       <span className="hidden text-right sm:block">
-                        <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">
+                        <span className="block text-sm font-semibold text-ink">
                           {appUser?.fullName ?? 'Usuário'}
                         </span>
-                        <span className="block text-xs text-slate-500 dark:text-slate-400">
+                        <span className="block text-xs text-ink-subtle">
                           {userRoleLabel(appUser?.role)}
                         </span>
                       </span>
-                      <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-slate-800 text-xs font-bold text-white">
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-xs font-semibold text-on-primary">
                         {initials}
                       </span>
-                      <svg viewBox="0 0 24 24" className="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" className="h-4 w-4 text-ink-subtle" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                         <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </>
                   }
                   header={
                     <>
-                      <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                      <p className="truncate text-sm font-semibold text-ink">
                         {appUser?.fullName ?? 'Usuário'}
                       </p>
-                      <p className="truncate text-xs text-slate-500 dark:text-slate-400">{appUser?.email}</p>
+                      <p className="truncate text-xs text-ink-subtle">{appUser?.email}</p>
                     </>
                   }
                   items={[

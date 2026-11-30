@@ -34,29 +34,29 @@ export function ForgotPasswordPage() {
     <PublicShell>
       <AppHeader />
       <div className="grid place-items-center px-4 py-10">
-        <section className="w-full max-w-lg rounded-xl bg-white p-6 shadow-sm">
-          <h1 className="text-xl font-bold text-slate-900">Recuperar senha</h1>
-          <p className="mt-2 text-sm text-slate-600">
+        <section className="w-full max-w-lg rounded-card bg-surface p-6 shadow-sm">
+          <h1 className="text-xl font-bold text-ink">Recuperar senha</h1>
+          <p className="mt-2 text-sm text-ink-muted">
             Informe o e-mail da conta. Enquanto o envio por e-mail não estiver ativo, o link
             de redefinição pode aparecer abaixo (modo temporário).
           </p>
 
           <form className="mt-4 space-y-3" onSubmit={onSubmit}>
             <div>
-              <label className="text-sm font-medium text-slate-700">Email</label>
+              <label className="text-sm font-medium text-ink-muted">Email</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
                 placeholder="voce@empresa.com"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-violet-600 py-2 font-medium text-white disabled:opacity-60"
+              className="w-full rounded-control bg-primary py-2 font-medium text-on-primary disabled:opacity-60"
             >
               {loading ? 'Enviando...' : 'Enviar link de recuperação'}
             </button>
@@ -67,7 +67,7 @@ export function ForgotPasswordPage() {
           {resetLink && (
             <div className="mt-3 space-y-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-950">
               <p className="font-medium">Link temporário (sem e-mail)</p>
-              <a className="block break-all text-violet-700 underline" href={resetLink}>
+              <a className="block break-all text-ink underline" href={resetLink}>
                 {resetLink}
               </a>
               <p className="text-xs text-amber-800">
@@ -78,7 +78,7 @@ export function ForgotPasswordPage() {
             </div>
           )}
 
-          <Link to="/login?mode=login" className="mt-4 inline-block text-sm text-slate-600 hover:text-slate-900">
+          <Link to="/login?mode=login" className="mt-4 inline-block text-sm text-ink-muted hover:text-ink">
             Voltar para login
           </Link>
         </section>

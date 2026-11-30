@@ -391,14 +391,14 @@ export function SettingsPage() {
       {feedback && (
         <div
           role="status"
-          className="mb-4 flex items-start justify-between gap-3 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-900 dark:border-violet-900 dark:bg-violet-950/60 dark:text-violet-200"
+          className="mb-4 flex items-start justify-between gap-3 rounded-card border border-line-strong bg-sunken px-4 py-3 text-sm text-ink"
         >
           <p>{feedback}</p>
           <button
             type="button"
             onClick={() => setFeedback('')}
             aria-label="Fechar aviso"
-            className="text-violet-500 hover:text-violet-700 dark:hover:text-violet-300"
+            className="text-ink hover:text-ink"
           >
             ✕
           </button>
@@ -414,14 +414,14 @@ export function SettingsPage() {
                   type="button"
                   onClick={() => selectTab(item.id)}
                   aria-current={tab === item.id ? 'page' : undefined}
-                  className={`w-full whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium transition ${
+                  className={`w-full whitespace-nowrap rounded-r-control border-l-2 px-3 py-2 text-left text-sm font-medium transition ${
                     tab === item.id
-                      ? 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300'
-                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                      ? 'border-ink bg-surface text-ink ring-1 ring-inset ring-line'
+                      : 'border-transparent text-ink-muted hover:bg-sunken hover:text-ink'
                   }`}
                 >
                   {item.label}
-                  <span className="mt-0.5 hidden text-xs font-normal text-slate-500 lg:block dark:text-slate-400">
+                  <span className="mt-0.5 hidden text-xs font-normal text-ink-subtle lg:block">
                     {item.hint}
                   </span>
                 </button>
@@ -433,72 +433,72 @@ export function SettingsPage() {
         <div className="min-w-0 space-y-4">
           {tab === 'perfil' && (
             <>
-              <article className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <article className="rounded-panel border border-line bg-surface p-5">
                 <h2 className="text-lg font-semibold">Perfil</h2>
                 <form onSubmit={onSaveProfile} className="mt-3 space-y-3">
                   <div>
-                    <label className="text-sm text-slate-600 dark:text-slate-400">Nome completo</label>
+                    <label className="text-sm text-ink-muted">Nome completo</label>
                     <input
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                      className="mt-1 w-full rounded-control border border-line-strong bg-surface px-3 py-2"
                       placeholder={appUser?.fullName ?? ''}
                     />
                   </div>
                   <div>
-                    <label className="text-sm text-slate-600 dark:text-slate-400">Email</label>
+                    <label className="text-sm text-ink-muted">Email</label>
                     <input
                       value={appUser?.email ?? ''}
                       readOnly
-                      className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                      className="mt-1 w-full rounded-control border border-line bg-canvas px-3 py-2 text-ink-subtle"
                     />
                   </div>
                   <div>
-                    <label className="text-sm text-slate-600 dark:text-slate-400">Função</label>
+                    <label className="text-sm text-ink-muted">Função</label>
                     <input
                       value={userRoleLabel(appUser?.role)}
                       readOnly
-                      className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                      className="mt-1 w-full rounded-control border border-line bg-canvas px-3 py-2 text-ink-subtle"
                     />
                   </div>
-                  <button className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white">
+                  <button className="rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary">
                     Salvar perfil
                   </button>
                 </form>
               </article>
 
-              <article className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <article className="rounded-panel border border-line bg-surface p-5">
                 <h2 className="text-lg font-semibold">Organização</h2>
                 <form onSubmit={onSaveOrg} className="mt-3 space-y-3">
                   <div>
-                    <label className="text-sm text-slate-600 dark:text-slate-400">Nome da empresa</label>
+                    <label className="text-sm text-ink-muted">Nome da empresa</label>
                     <input
                       value={orgName}
                       onChange={(e) => setOrgName(e.target.value)}
                       disabled={!isOwner}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 disabled:bg-slate-50 disabled:text-slate-400 dark:disabled:bg-slate-900 dark:disabled:text-slate-500"
+                      className="mt-1 w-full rounded-control border border-line-strong bg-surface px-3 py-2 disabled:bg-canvas disabled:text-ink-subtle"
                       placeholder={appUser?.organizationName ?? ''}
                     />
                   </div>
                   <div>
-                    <label className="text-sm text-slate-600 dark:text-slate-400">Plano</label>
+                    <label className="text-sm text-ink-muted">Plano</label>
                     <input
                       value="MVP Free"
                       readOnly
-                      className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                      className="mt-1 w-full rounded-control border border-line bg-canvas px-3 py-2 text-ink-subtle"
                     />
                   </div>
                   <div>
-                    <label className="text-sm text-slate-600 dark:text-slate-400">ID da Organização</label>
+                    <label className="text-sm text-ink-muted">ID da Organização</label>
                     <input
                       value={appUser?.organizationId ?? ''}
                       readOnly
-                      className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                      className="mt-1 w-full rounded-control border border-line bg-canvas px-3 py-2 text-ink-subtle"
                     />
                   </div>
                   <button
                     disabled={!isOwner}
-                    className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                    className="rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary disabled:opacity-50"
                   >
                     Salvar organização
                   </button>
@@ -509,20 +509,20 @@ export function SettingsPage() {
 
           {tab === 'equipe' && (
             <>
-              <article className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <article className="rounded-panel border border-line bg-surface p-5">
                 <h2 className="text-lg font-semibold">Equipe e permissões</h2>
-                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                  Atalho: <Link to="/members" className="font-medium text-violet-600 hover:underline dark:text-violet-400">Abrir Membros</Link>
+                <p className="mt-2 text-sm text-ink-subtle">
+                  Atalho: <Link to="/members" className="font-medium text-ink hover:underline">Abrir Membros</Link>
                 </p>
-                <ul className="mt-3 space-y-1 text-sm text-slate-700 dark:text-slate-300">
+                <ul className="mt-3 space-y-1 text-sm text-ink-muted">
                   <li>Total de membros: {members.length}</li>
                   <li>Com permissão de favoritar: {membersWithFavoritePermission}</li>
                 </ul>
               </article>
 
-              <article className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <article className="rounded-panel border border-line bg-surface p-5">
                 <h2 className="text-lg font-semibold">Categorias</h2>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-sm text-ink-subtle">
                   Pré-defina lojas ou áreas (ex.: Toyama, Aquabrazil) para agilizar a criação e o filtro de tarefas.
                 </p>
 
@@ -532,12 +532,12 @@ export function SettingsPage() {
                       value={newCategoryName}
                       onChange={(e) => setNewCategoryName(e.target.value)}
                       placeholder="Nome da categoria"
-                      className="min-w-[12rem] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                      className="min-w-[12rem] flex-1 rounded-control border border-line-strong bg-surface px-3 py-2 text-sm"
                     />
                     <button
                       type="submit"
                       disabled={categoryBusy || !newCategoryName.trim()}
-                      className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                      className="rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary disabled:opacity-50"
                     >
                       Adicionar
                     </button>
@@ -545,11 +545,11 @@ export function SettingsPage() {
                 )}
 
                 {categories.length === 0 ? (
-                  <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+                  <p className="mt-4 text-sm text-ink-subtle">
                     Nenhuma categoria cadastrada. Cadastre lojas ou áreas para agilizar a criação de tarefas.
                   </p>
                 ) : (
-                  <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+                  <ul className="mt-4 divide-y divide-line">
                     {categories.map((category) => (
                       <li key={category.id} className="flex flex-wrap items-center gap-2 py-3">
                         {editingCategoryId === category.id ? (
@@ -557,13 +557,13 @@ export function SettingsPage() {
                             <input
                               value={editingCategoryName}
                               onChange={(e) => setEditingCategoryName(e.target.value)}
-                              className="min-w-[10rem] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                              className="min-w-[10rem] flex-1 rounded-control border border-line-strong bg-surface px-3 py-1.5 text-sm"
                             />
                             <button
                               type="button"
                               disabled={categoryBusy || !editingCategoryName.trim()}
                               onClick={() => void onSaveCategoryEdit(category.id)}
-                              className="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
+                              className="rounded-control bg-primary px-3 py-1.5 text-xs font-medium text-on-primary disabled:opacity-50"
                             >
                               Salvar
                             </button>
@@ -573,14 +573,14 @@ export function SettingsPage() {
                                 setEditingCategoryId(null)
                                 setEditingCategoryName('')
                               }}
-                              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300"
+                              className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-ink-muted"
                             >
                               Cancelar
                             </button>
                           </>
                         ) : (
                           <>
-                            <span className="flex-1 text-sm font-medium text-slate-800 dark:text-slate-200">
+                            <span className="flex-1 text-sm font-medium text-ink">
                               {category.name}
                             </span>
                             {isOwner && (
@@ -592,7 +592,7 @@ export function SettingsPage() {
                                     setEditingCategoryId(category.id)
                                     setEditingCategoryName(category.name)
                                   }}
-                                  className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300"
+                                  className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-ink-muted"
                                 >
                                   Renomear
                                 </button>
@@ -600,7 +600,7 @@ export function SettingsPage() {
                                   type="button"
                                   disabled={categoryBusy}
                                   onClick={() => void onDeleteCategory(category)}
-                                  className="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 dark:bg-red-950 dark:text-red-400"
+                                  className="rounded-control bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 dark:bg-red-950 dark:text-red-400"
                                 >
                                   Excluir
                                 </button>
@@ -618,11 +618,11 @@ export function SettingsPage() {
 
           {tab === 'integracoes' && (
             <>
-              <article className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <article className="rounded-panel border border-line bg-surface p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-semibold">Conexões MCP (agentes)</h2>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-sm text-ink-subtle">
                       Conexões desta conta ({appUser?.email}). Cursor, GrokBot e outros agentes com o servidor
                       SprintPro MCP.
                     </p>
@@ -632,36 +632,36 @@ export function SettingsPage() {
                       type="button"
                       disabled={mcpLoading || mcpBusy}
                       onClick={() => void loadAgentConnections()}
-                      className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-600"
+                      className="rounded-control border border-line-strong px-3 py-1.5 text-xs"
                     >
                       Atualizar lista
                     </button>
-                    <div className="rounded-full bg-violet-100 px-3 py-1 text-sm font-medium text-violet-800 dark:bg-violet-950 dark:text-violet-200">
+                    <div className="rounded-full bg-sunken px-3 py-1 text-sm font-medium text-ink">
                       {agentCounts.active} ativa{agentCounts.active === 1 ? '' : 's'} · {agentCounts.total} no total
                     </div>
                   </div>
                 </div>
 
                 {mcpMessage && (
-                  <p className="mt-3 rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <p className="mt-3 rounded-control bg-sunken px-3 py-2 text-sm text-ink-muted">
                     {mcpMessage}
                   </p>
                 )}
 
                 <form onSubmit={onCreateMcpConnection} className="mt-4 flex flex-wrap items-end gap-2">
-                  <label className="flex min-w-[12rem] flex-1 flex-col gap-1 text-xs text-slate-600 dark:text-slate-400">
+                  <label className="flex min-w-[12rem] flex-1 flex-col gap-1 text-xs text-ink-muted">
                     Nome da conexão
                     <input
                       value={newMcpLabel}
                       onChange={(e) => setNewMcpLabel(e.target.value)}
                       placeholder="Ex.: Cursor, GrokBot"
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                      className="rounded-control border border-line-strong bg-surface px-3 py-2 text-sm"
                     />
                   </label>
                   <button
                     type="submit"
                     disabled={mcpBusy}
-                    className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                    className="rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary disabled:opacity-50"
                   >
                     {mcpBusy ? 'Aguarde…' : 'Nova conexão'}
                   </button>
@@ -670,7 +670,7 @@ export function SettingsPage() {
                 {tokenReveal && (
                   <div
                     ref={tokenPanelRef}
-                    className="mt-4 rounded-xl border border-amber-300 bg-amber-50/95 p-4 dark:border-amber-800 dark:bg-amber-950/50"
+                    className="mt-4 rounded-card border border-amber-300 bg-amber-50/95 p-4 dark:border-amber-800 dark:bg-amber-950/50"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
@@ -696,7 +696,7 @@ export function SettingsPage() {
                         readOnly
                         value={tokenReveal.token}
                         rows={3}
-                        className="mt-1 w-full rounded-lg border border-amber-200 bg-white px-2 py-2 font-mono text-[11px] dark:border-amber-800 dark:bg-slate-950"
+                        className="mt-1 w-full rounded-control border border-amber-200 bg-surface px-2 py-2 font-mono text-[11px] dark:border-amber-800"
                         onFocus={(e) => e.currentTarget.select()}
                       />
                     </label>
@@ -706,7 +706,7 @@ export function SettingsPage() {
                         readOnly
                         value={mcpEnvText}
                         rows={2}
-                        className="mt-1 w-full rounded-lg border border-amber-200 bg-white px-2 py-2 font-mono text-[11px] dark:border-amber-800 dark:bg-slate-950"
+                        className="mt-1 w-full rounded-control border border-amber-200 bg-surface px-2 py-2 font-mono text-[11px] dark:border-amber-800"
                         onFocus={(e) => e.currentTarget.select()}
                       />
                     </label>
@@ -714,14 +714,14 @@ export function SettingsPage() {
                       <button
                         type="button"
                         onClick={() => void copyText(tokenReveal.token, 'Token copiado.')}
-                        className="rounded-lg bg-amber-800 px-3 py-1.5 text-xs font-medium text-white dark:bg-amber-700"
+                        className="rounded-control bg-amber-800 px-3 py-1.5 text-xs font-medium text-white dark:bg-amber-700"
                       >
                         Copiar token
                       </button>
                       <button
                         type="button"
                         onClick={() => void copyText(mcpEnvText, 'Variáveis copiadas.')}
-                        className="rounded-lg border border-amber-700 px-3 py-1.5 text-xs text-amber-950 dark:text-amber-100"
+                        className="rounded-control border border-amber-700 px-3 py-1.5 text-xs text-amber-950 dark:text-amber-100"
                       >
                         Copiar env
                       </button>
@@ -734,7 +734,7 @@ export function SettingsPage() {
                 ) : mcpError ? (
                   <ErrorBlock message={mcpError} onRetry={() => void loadAgentConnections()} className="mt-4" />
                 ) : agentConnections.length === 0 ? (
-                  <div className="mt-4 space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                  <div className="mt-4 space-y-2 text-sm text-ink-subtle">
                     <p>Nenhuma conexão registrada para esta conta.</p>
                     <p className="text-xs">
                       Se o agente já funciona com um token antigo (antes do registro na lista), crie uma nova
@@ -743,7 +743,7 @@ export function SettingsPage() {
                     </p>
                   </div>
                 ) : (
-                  <ul className="mt-4 divide-y divide-slate-200 dark:divide-slate-700">
+                  <ul className="mt-4 divide-y divide-line">
                     {agentConnections.map((connection) => {
                       const isLive = connection.active && !connection.revokedAt
                       const highlighted = highlightConnectionId === connection.id
@@ -751,12 +751,12 @@ export function SettingsPage() {
                         <li
                           key={connection.id}
                           className={`flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 ${
-                            highlighted ? 'rounded-lg bg-violet-50/80 px-2 dark:bg-violet-950/30' : ''
+                            highlighted ? 'rounded-control bg-sunken/80 px-2' : ''
                           }`}
                         >
                           <div className="min-w-0 flex-1">
-                            <p className="font-medium text-slate-900 dark:text-slate-100">{connection.label}</p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <p className="font-medium text-ink">{connection.label}</p>
+                            <p className="text-xs text-ink-subtle">
                               Criada em {formatLastSeen(connection.createdAt)}
                               {connection.lastUsedAt
                                 ? ` · Último uso ${formatLastSeen(connection.lastUsedAt)}`
@@ -767,7 +767,7 @@ export function SettingsPage() {
                             className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
                               isLive
                                 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                                : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300'
+                                : 'bg-sunken text-ink-muted'
                             }`}
                           >
                             {isLive ? 'Ativa' : 'Desativada'}
@@ -777,7 +777,7 @@ export function SettingsPage() {
                               type="button"
                               disabled={mcpBusy}
                               onClick={() => void onRegenerateMcpToken(connection)}
-                              className="rounded-lg border border-violet-300 px-3 py-1.5 text-xs text-violet-800 dark:border-violet-700 dark:text-violet-200"
+                              className="rounded-control border border-line-strong px-3 py-1.5 text-xs text-ink"
                             >
                               Novo token
                             </button>
@@ -785,7 +785,7 @@ export function SettingsPage() {
                               type="button"
                               disabled={mcpBusy}
                               onClick={() => void onToggleMcpConnection(connection)}
-                              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs dark:border-slate-600"
+                              className="rounded-control border border-line-strong px-3 py-1.5 text-xs"
                             >
                               {isLive ? 'Desativar' : 'Reativar'}
                             </button>
@@ -793,7 +793,7 @@ export function SettingsPage() {
                               type="button"
                               disabled={mcpBusy}
                               onClick={() => void onDeleteMcpConnection(connection)}
-                              className="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 dark:bg-red-950 dark:text-red-400"
+                              className="rounded-control bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 dark:bg-red-950 dark:text-red-400"
                             >
                               Excluir
                             </button>
@@ -805,15 +805,15 @@ export function SettingsPage() {
                 )}
               </article>
 
-              <article className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <article className="rounded-panel border border-line bg-surface p-5">
                 <h2 className="text-lg font-semibold">Aplicativo (PWA)</h2>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-sm text-ink-subtle">
                   Instale o SprintPro no computador ou celular para abrir como app, com ícone na área de trabalho ou tela
                   inicial.
                 </p>
 
                 {pwa.installed ? (
-                  <p className="mt-4 inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                  <p className="mt-4 inline-flex items-center gap-2 rounded-control bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                     ✓ SprintPro já está instalado neste dispositivo
                   </p>
                 ) : (
@@ -825,7 +825,7 @@ export function SettingsPage() {
                         void pwa.install()
                       }}
                       disabled={pwa.installing}
-                      className="rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+                      className="rounded-control bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-60"
                     >
                       {pwa.installing ? 'Instalando...' : 'Instalar SprintPro'}
                     </button>
@@ -836,25 +836,25 @@ export function SettingsPage() {
                 )}
 
                 {pwa.isIos && !pwa.installed && (
-                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-3 text-xs text-ink-subtle">
                     iOS: Safari → Compartilhar → Adicionar à Tela de Início.
                   </p>
                 )}
 
                 {pwa.feedback && (
-                  <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">{pwa.feedback}</p>
+                  <p className="mt-3 text-sm text-ink-muted">{pwa.feedback}</p>
                 )}
               </article>
             </>
           )}
 
           {tab === 'seguranca' && (
-              <article className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <article className="rounded-panel border border-line bg-surface p-5">
                 <h2 className="text-lg font-semibold">Segurança</h2>
-                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                <p className="mt-2 text-sm text-ink-subtle">
                   Último acesso da conta atual: {formatLastSeen(appUser?.lastSeenAt)}
                 </p>
-                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-2 text-xs text-ink-subtle">
                   Tokens de agentes MCP são geridos na aba <strong>Integrações</strong>.
                 </p>
                 <form onSubmit={onChangePassword} className="mt-3 space-y-2">
@@ -863,31 +863,31 @@ export function SettingsPage() {
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     placeholder="Senha atual"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                    className="w-full rounded-control border border-line-strong bg-surface px-3 py-2 text-sm"
                   />
                   <input
                     type="password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Nova senha"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                    className="w-full rounded-control border border-line-strong bg-surface px-3 py-2 text-sm"
                   />
                   <input
                     type="password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Confirmar nova senha"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+                    className="w-full rounded-control border border-line-strong bg-surface px-3 py-2 text-sm"
                   />
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Use pelo menos 8 caracteres com letras e números.</p>
+                  <p className="text-xs text-ink-subtle">Use pelo menos 8 caracteres com letras e números.</p>
                   <div className="flex flex-wrap gap-2 pt-1">
-                    <button className="rounded-lg bg-violet-600 px-3 py-2 text-xs font-medium text-white">
+                    <button className="rounded-control bg-primary px-3 py-2 text-xs font-medium text-on-primary">
                       Alterar senha
                     </button>
                     <button
                       type="button"
                       onClick={() => logout()}
-                      className="rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-700 dark:border-slate-600 dark:text-slate-300"
+                      className="rounded-control border border-line-strong px-3 py-2 text-xs text-ink-muted"
                     >
                       Encerrar sessão
                     </button>
@@ -895,7 +895,7 @@ export function SettingsPage() {
                       type="button"
                       disabled={!isOwner}
                       onClick={() => void onDeleteMainAccount()}
-                      className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 disabled:opacity-50 dark:bg-red-950 dark:text-red-400"
+                      className="rounded-control bg-red-50 px-3 py-2 text-xs font-medium text-red-600 disabled:opacity-50 dark:bg-red-950 dark:text-red-400"
                       title="Exclui empresa, colaboradores e dados da organização"
                     >
                       Excluir conta principal
