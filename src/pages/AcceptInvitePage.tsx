@@ -46,12 +46,12 @@ export function AcceptInvitePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-canvas">
       <AppHeader />
       <div className="grid place-items-center px-4 py-10">
-        <section className="w-full max-w-lg rounded-xl bg-white p-6 shadow-sm">
-          <h1 className="text-xl font-bold text-slate-900">Aceitar convite</h1>
-          <p className="mt-2 text-sm text-slate-600">
+        <section className="w-full max-w-lg rounded-card bg-surface p-6 shadow-sm">
+          <h1 className="text-xl font-bold text-ink">Aceitar convite</h1>
+          <p className="mt-2 text-sm text-ink-muted">
             Crie a sua palavra-passe e complete o registo. O email tem de ser o mesmo do convite.
           </p>
 
@@ -61,49 +61,49 @@ export function AcceptInvitePage() {
 
           <form className="mt-4 space-y-3" onSubmit={onSubmit}>
             <div>
-              <label className="text-sm font-medium text-slate-700">Nome completo</label>
+              <label className="text-sm font-medium text-ink-muted">Nome completo</label>
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700">Email (do convite)</label>
+              <label className="text-sm font-medium text-ink-muted">Email (do convite)</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700">Senha</label>
+              <label className="text-sm font-medium text-ink-muted">Senha</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700">Confirmar senha</label>
+              <label className="text-sm font-medium text-ink-muted">Confirmar senha</label>
               <input
                 type="password"
                 required
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
               />
             </div>
             <button
               type="submit"
               disabled={loading || !inviteId}
-              className="w-full rounded-lg bg-violet-600 py-2 font-medium text-white disabled:opacity-60"
+              className="w-full rounded-control bg-primary py-2 font-medium text-on-primary disabled:opacity-60"
             >
               {loading ? 'A criar conta…' : 'Entrar no workspace'}
             </button>

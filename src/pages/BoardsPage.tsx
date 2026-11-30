@@ -368,7 +368,7 @@ export function BoardsPage() {
       {boardsLoading ? (
         <LoadingBlock label="Carregando quadros..." className="mb-5" />
       ) : (
-        <section className="mb-4 flex items-center gap-2 border-b border-slate-200 dark:border-slate-800">
+        <section className="mb-4 flex items-center gap-2 border-b border-line">
           <nav
             aria-label="Quadros"
             className="-mb-px flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
@@ -383,8 +383,8 @@ export function BoardsPage() {
                   aria-current={active ? 'page' : undefined}
                   className={`shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition ${
                     active
-                      ? 'border-violet-600 text-violet-700 dark:border-violet-400 dark:text-violet-300'
-                      : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                      ? 'border-ink text-ink'
+                      : 'border-transparent text-ink-subtle hover:border-line-strong hover:text-ink'
                   }`}
                 >
                   {board.name}
@@ -402,7 +402,7 @@ export function BoardsPage() {
                 setBoardDialogError('')
                 setBoardDialog({ mode: 'create', value: '' })
               }}
-              className="shrink-0 whitespace-nowrap px-3 py-2 text-sm text-slate-500 hover:text-violet-700 dark:text-slate-400 dark:hover:text-violet-300"
+              className="shrink-0 whitespace-nowrap px-3 py-2 text-sm text-ink-subtle hover:text-ink"
             >
               + Novo quadro
             </button>
@@ -658,9 +658,9 @@ export function BoardsPage() {
           </>
         }
       >
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-ink-muted">
           Você está prestes a excluir o quadro{' '}
-          <strong className="text-slate-900 dark:text-slate-100">{activeBoard?.name}</strong>. Todas as tarefas
+          <strong className="text-ink">{activeBoard?.name}</strong>. Todas as tarefas
           deste quadro serão removidas permanentemente. Esta ação não pode ser desfeita.
         </p>
         {deleteError && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{deleteError}</p>}

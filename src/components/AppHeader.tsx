@@ -11,7 +11,7 @@ export function AppHeader({ appMode = false }: Props) {
   const appUser = useAuthStore((state) => state.appUser)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3">
         <Link
           to={appMode ? '/dashboard' : '/'}
@@ -20,17 +20,17 @@ export function AppHeader({ appMode = false }: Props) {
           <BrandLogo size="md" />
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm font-medium text-slate-700 md:flex">
-          <a href="/#recursos" className="hover:text-violet-600">
+        <nav className="hidden items-center gap-8 text-sm font-medium text-ink-muted md:flex">
+          <a href="/#recursos" className="hover:text-ink">
             Recursos
           </a>
-          <a href="/#como-funciona" className="hover:text-violet-600">
+          <a href="/#como-funciona" className="hover:text-ink">
             Como funciona
           </a>
-          <a href="/#planos" className="hover:text-violet-600">
+          <a href="/#planos" className="hover:text-ink">
             Planos
           </a>
-          <a href="/#faq" className="hover:text-violet-600">
+          <a href="/#faq" className="hover:text-ink">
             FAQ
           </a>
         </nav>
@@ -40,13 +40,13 @@ export function AppHeader({ appMode = false }: Props) {
             <>
               <Link
                 to="/login?mode=login"
-                className="rounded-md px-3 py-1.5 text-sm font-semibold text-slate-800 hover:bg-slate-100"
+                className="rounded-md px-3 py-1.5 text-sm font-semibold text-ink hover:bg-sunken"
               >
                 Entrar
               </Link>
               <Link
                 to="/login?mode=signup"
-                className="rounded-lg bg-violet-600 px-4 py-1.5 text-sm font-semibold !text-white hover:bg-violet-500"
+                className="rounded-control bg-primary px-4 py-1.5 text-sm font-semibold !text-on-primary hover:bg-primary-hover"
               >
                 Criar conta
               </Link>
@@ -56,7 +56,7 @@ export function AppHeader({ appMode = false }: Props) {
             <button
               type="button"
               onClick={() => logout()}
-              className="rounded-lg bg-slate-900 px-4 py-1.5 text-sm font-semibold text-white"
+              className="rounded-control bg-primary px-4 py-1.5 text-sm font-semibold text-on-primary"
             >
               Sair
             </button>

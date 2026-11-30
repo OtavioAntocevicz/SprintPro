@@ -107,26 +107,26 @@ export function LandingPage() {
     <PublicShell className="bg-[#f3f4f7]">
       <AuthHomeRedirect />
       <AppHeader />
-      <section className="border-b border-slate-200/60 px-4 py-18 text-center">
+      <section className="border-b border-line/60 px-4 py-18 text-center">
         <div className="mx-auto max-w-4xl">
-          <h1 className="text-5xl font-extrabold tracking-tight text-slate-800 md:text-6xl">
+          <h1 className="text-5xl font-extrabold tracking-tight text-ink md:text-6xl">
             Gestão de tarefas que
             <br />
             acelera seu time
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-slate-600">
+          <p className="mx-auto mt-5 max-w-2xl text-base text-ink-muted">
             Organize projetos com Kanban, filtros, relatórios e permissões — MVP pronto para operar seu time.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               to="/login?mode=signup"
-              className="rounded-lg bg-violet-600 px-6 py-2.5 font-semibold !text-white hover:bg-violet-500"
+              className="rounded-control bg-primary px-6 py-2.5 font-semibold !text-on-primary hover:bg-primary-hover"
             >
               Criar conta
             </Link>
             <Link
               to="/login?mode=login"
-              className="rounded-lg border border-slate-300 bg-white px-6 py-2.5 font-semibold text-slate-900 hover:bg-slate-50"
+              className="rounded-control border border-line-strong bg-surface px-6 py-2.5 font-semibold text-ink hover:bg-canvas"
             >
               Entrar
             </Link>
@@ -134,12 +134,12 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-slate-200/70 px-4 py-10">
+      <section className="bg-sunken/70 px-4 py-10">
         <div className="mx-auto grid w-full max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (
             <article key={stat.label} className="text-center">
-              <p className="text-4xl font-bold text-violet-600">{stat.value}</p>
-              <p className="mt-2 text-sm text-slate-600">{stat.label}</p>
+              <p className="text-4xl font-bold text-ink">{stat.value}</p>
+              <p className="mt-2 text-sm text-ink-muted">{stat.label}</p>
             </article>
           ))}
         </div>
@@ -147,8 +147,8 @@ export function LandingPage() {
 
       <section id="recursos" className="mx-auto w-full max-w-6xl px-4 py-12">
         <div className="text-center">
-          <h2 className="text-4xl font-bold text-slate-900">Recursos que fazem a diferença</h2>
-          <p className="mt-2 text-slate-600">
+          <h2 className="text-4xl font-bold text-ink">Recursos que fazem a diferença</h2>
+          <p className="mt-2 text-ink-muted">
             Tudo que você precisa para gerenciar projetos com eficiência
           </p>
         </div>
@@ -156,32 +156,32 @@ export function LandingPage() {
           {features.map((feature) => (
             <article
               key={feature.title}
-              className="rounded-xl border border-slate-200 bg-white p-5"
+              className="rounded-card border border-line bg-surface p-5"
             >
-              <div className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-violet-100 p-1 dark:bg-violet-950">
+              <div className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-control bg-sunken p-1">
                 <img src="/logo.svg" alt="" aria-hidden="true" className="h-full w-full rounded-md" />
               </div>
-              <h3 className="font-semibold text-slate-900">{feature.title}</h3>
-              <p className="mt-2 text-sm text-slate-600">{feature.description}</p>
+              <h3 className="font-semibold text-ink">{feature.title}</h3>
+              <p className="mt-2 text-sm text-ink-muted">{feature.description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="como-funciona" className="bg-slate-200/70 px-4 py-12">
+      <section id="como-funciona" className="bg-sunken/70 px-4 py-12">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <h2 className="text-4xl font-bold text-slate-900">Como funciona</h2>
-            <p className="mt-2 text-slate-600">Comece em 3 passos simples</p>
+            <h2 className="text-4xl font-bold text-ink">Como funciona</h2>
+            <p className="mt-2 text-ink-muted">Comece em 3 passos simples</p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {steps.map((step) => (
               <article key={step.number} className="text-center">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-violet-600 font-semibold text-white">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary font-semibold text-on-primary">
                   {step.number}
                 </span>
-                <h3 className="mt-4 text-xl font-semibold text-slate-900">{step.title}</h3>
-                <p className="mt-2 text-sm text-slate-600">{step.description}</p>
+                <h3 className="mt-4 text-xl font-semibold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm text-ink-muted">{step.description}</p>
               </article>
             ))}
           </div>
@@ -190,57 +190,57 @@ export function LandingPage() {
 
       <section className="mx-auto w-full max-w-6xl px-4 py-12">
         <div className="text-center">
-          <h2 className="text-4xl font-bold text-slate-900">O que nossos clientes dizem</h2>
+          <h2 className="text-4xl font-bold text-ink">O que nossos clientes dizem</h2>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {testimonials.map((item) => (
-            <article key={item.name} className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="text-sm text-slate-600">"{item.quote}"</p>
-              <p className="mt-4 font-semibold text-slate-900">{item.name}</p>
-              <p className="text-xs text-slate-500">{item.role}</p>
+            <article key={item.name} className="rounded-card border border-line bg-surface p-5">
+              <p className="text-sm text-ink-muted">"{item.quote}"</p>
+              <p className="mt-4 font-semibold text-ink">{item.name}</p>
+              <p className="text-xs text-ink-subtle">{item.role}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="planos" className="bg-slate-200/70 px-4 py-12">
+      <section id="planos" className="bg-sunken/70 px-4 py-12">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <h2 className="text-4xl font-bold text-slate-900">Planos para todos os tamanhos</h2>
-            <p className="mt-2 text-slate-600">Escolha o plano ideal para seu time</p>
+            <h2 className="text-4xl font-bold text-ink">Planos para todos os tamanhos</h2>
+            <p className="mt-2 text-ink-muted">Escolha o plano ideal para seu time</p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {plans.map((plan) => (
               <article
                 key={plan.name}
-                className={`rounded-2xl border p-5 ${
+                className={`rounded-panel border p-5 ${
                   plan.highlight
-                    ? 'border-violet-500 bg-violet-600 text-white shadow-lg'
-                    : 'border-slate-200 bg-white'
+                    ? 'border-ink bg-primary text-on-primary shadow-lg'
+                    : 'border-line bg-surface'
                 }`}
               >
-                <h3 className={`text-2xl font-bold ${plan.highlight ? 'text-white' : 'text-slate-900'}`}>
+                <h3 className={`text-2xl font-bold ${plan.highlight ? 'text-white' : 'text-ink'}`}>
                   {plan.name}
                 </h3>
-                <p className={`mt-2 text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-slate-900'}`}>
+                <p className={`mt-2 text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-ink'}`}>
                   {plan.price}
-                  <span className={`text-base font-medium ${plan.highlight ? 'text-violet-100' : 'text-slate-500'}`}>
+                  <span className={`text-base font-medium ${plan.highlight ? 'text-on-primary' : 'text-ink-subtle'}`}>
                     {plan.period}
                   </span>
                 </p>
                 <ul className="mt-4 space-y-2">
                   {plan.items.map((item) => (
-                    <li key={item} className={`text-sm ${plan.highlight ? 'text-violet-100' : 'text-slate-600'}`}>
+                    <li key={item} className={`text-sm ${plan.highlight ? 'text-on-primary' : 'text-ink-muted'}`}>
                       ✓ {item}
                     </li>
                   ))}
                 </ul>
                 <Link
                   to="/login?mode=signup"
-                  className={`mt-6 block rounded-lg px-4 py-2 text-center font-semibold ${
+                  className={`mt-6 block rounded-control px-4 py-2 text-center font-semibold ${
                     plan.highlight
-                      ? 'bg-white text-violet-700'
-                      : 'bg-slate-100 text-slate-800'
+                      ? 'bg-surface text-ink'
+                      : 'bg-sunken text-ink'
                   }`}
                 >
                   Começar
@@ -253,40 +253,40 @@ export function LandingPage() {
 
       <section id="faq" className="mx-auto w-full max-w-6xl px-4 py-12">
         <div className="mx-auto max-w-2xl">
-          <h2 className="text-center text-4xl font-bold text-slate-900">Perguntas frequentes</h2>
+          <h2 className="text-center text-4xl font-bold text-ink">Perguntas frequentes</h2>
           <div className="mt-6 space-y-4">
             {faqs.map((faq) => (
-              <article key={faq.question} className="rounded-xl border border-slate-200 bg-white p-4">
-                <h3 className="font-semibold text-slate-900">{faq.question}</h3>
-                <p className="mt-1 text-sm text-slate-600">{faq.answer}</p>
+              <article key={faq.question} className="rounded-card border border-line bg-surface p-4">
+                <h3 className="font-semibold text-ink">{faq.question}</h3>
+                <p className="mt-1 text-sm text-ink-muted">{faq.answer}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white px-4 py-8">
+      <footer className="border-t border-line bg-surface px-4 py-8">
         <div className="mx-auto grid w-full max-w-6xl justify-items-center gap-8 text-center text-sm md:grid-cols-2">
           <div className="text-center">
             <div className="mx-auto mb-3 flex w-fit items-center gap-2">
               <img src="/logo.svg" alt="" aria-hidden="true" className="h-9 w-9 rounded-[22%] shadow-sm" />
-              <p className="font-bold text-slate-900">SprintPro</p>
+              <p className="font-bold text-ink">SprintPro</p>
             </div>
-            <p className="mt-2 text-slate-600">Gestão de tarefas moderna para times de alta performance.</p>
+            <p className="mt-2 text-ink-muted">Gestão de tarefas moderna para times de alta performance.</p>
           </div>
           <div className="text-center">
-            <p className="font-semibold text-slate-900">Contato</p>
+            <p className="font-semibold text-ink">Contato</p>
             <a
               href="https://www.linkedin.com/in/otavio-antocevicz/"
               target="_blank"
               rel="noreferrer"
-              className="mt-2 inline-block text-slate-600 hover:text-slate-900"
+              className="mt-2 inline-block text-ink-muted hover:text-ink"
             >
               LinkedIn
             </a>
           </div>
         </div>
-        <p className="mx-auto mt-8 max-w-6xl border-t border-slate-200 pt-4 text-center text-xs text-slate-500">
+        <p className="mx-auto mt-8 max-w-6xl border-t border-line pt-4 text-center text-xs text-ink-subtle">
           © 2026 SprintPro. Todos os direitos reservados.
         </p>
       </footer>

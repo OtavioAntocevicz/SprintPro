@@ -79,35 +79,35 @@ export function LoginPage() {
       <div className="grid place-items-center px-4 py-10">
         <form
           onSubmit={onSubmit}
-          className="w-full max-w-md rounded-xl bg-white p-6 shadow-sm"
+          className="w-full max-w-md rounded-card bg-surface p-6 shadow-sm"
         >
-        <div className="mb-4 inline-flex rounded-lg bg-slate-100 p-1">
+        <div className="mb-4 inline-flex rounded-control bg-sunken p-1">
           <button
             type="button"
             onClick={() => switchMode('login')}
-            className={`rounded-md px-3 py-1.5 text-sm ${mode === 'login' ? 'bg-white text-slate-900' : 'text-slate-600'}`}
+            className={`rounded-md px-3 py-1.5 text-sm ${mode === 'login' ? 'bg-surface text-ink' : 'text-ink-muted'}`}
           >
             Entrar
           </button>
           <button
             type="button"
             onClick={() => switchMode('signup')}
-            className={`rounded-md px-3 py-1.5 text-sm ${mode === 'signup' ? 'bg-white text-slate-900' : 'text-slate-600'}`}
+            className={`rounded-md px-3 py-1.5 text-sm ${mode === 'signup' ? 'bg-surface text-ink' : 'text-ink-muted'}`}
           >
             Criar conta
           </button>
         </div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="text-2xl font-bold text-ink">
           {mode === 'signup' ? 'Comece agora' : 'Bem-vindo de volta'}
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-ink-muted">
           {mode === 'signup'
             ? 'Crie sua conta e organize seu time.'
             : 'Entre com suas credenciais para acessar.'}
         </p>
         {mode === 'signup' && (
           <>
-            <label className="mt-4 block text-sm font-medium text-slate-700">
+            <label className="mt-4 block text-sm font-medium text-ink-muted">
               Nome completo
             </label>
             <input
@@ -115,23 +115,23 @@ export function LoginPage() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+              className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
               placeholder="João Silva"
             />
           </>
         )}
-        <label className="mt-4 block text-sm font-medium text-slate-700">Email</label>
+        <label className="mt-4 block text-sm font-medium text-ink-muted">Email</label>
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+          className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
           placeholder="voce@empresa.com"
         />
         {mode === 'signup' && (
           <>
-            <label className="mt-3 block text-sm font-medium text-slate-700">
+            <label className="mt-3 block text-sm font-medium text-ink-muted">
               Nome da organização
             </label>
             <input
@@ -139,18 +139,18 @@ export function LoginPage() {
               required
               value={organizationName}
               onChange={(e) => setOrganizationName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+              className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
               placeholder="Minha Empresa"
             />
           </>
         )}
-        <label className="mt-3 block text-sm font-medium text-slate-700">Senha</label>
+        <label className="mt-3 block text-sm font-medium text-ink-muted">Senha</label>
         <input
           type="password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+          className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
           placeholder={mode === 'signup' ? 'Mín. 8 caracteres com letras e números' : 'Sua senha'}
         />
         {mode === 'login' && (
@@ -158,7 +158,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => navigate('/forgot-password')}
-              className="text-sm text-violet-600 hover:text-violet-500"
+              className="text-sm text-ink hover:text-ink"
             >
               Esqueci minha senha
             </button>
@@ -166,7 +166,7 @@ export function LoginPage() {
         )}
         {mode === 'signup' && (
           <>
-            <label className="mt-3 block text-sm font-medium text-slate-700">
+            <label className="mt-3 block text-sm font-medium text-ink-muted">
               Confirmar senha
             </label>
             <input
@@ -174,16 +174,16 @@ export function LoginPage() {
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+              className="mt-1 w-full rounded-control border border-line-strong px-3 py-2"
               placeholder="Repita a senha"
             />
-            <p className="mt-2 text-xs text-slate-500">Mínimo de 8 caracteres com letras e números</p>
+            <p className="mt-2 text-xs text-ink-subtle">Mínimo de 8 caracteres com letras e números</p>
           </>
         )}
         <button
           type="submit"
           disabled={loading}
-          className="mt-4 w-full rounded-lg bg-violet-600 px-4 py-2 font-medium text-white disabled:opacity-60"
+          className="mt-4 w-full rounded-control bg-primary px-4 py-2 font-medium text-on-primary disabled:opacity-60"
         >
           {loading
             ? 'Processando...'
@@ -193,13 +193,13 @@ export function LoginPage() {
         </button>
         {message && <p className="mt-3 text-sm text-emerald-600">{message}</p>}
         {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
-        <p className="mt-4 text-xs text-slate-500">
+        <p className="mt-4 text-xs text-ink-subtle">
           Quem cria a conta e a organização entra como <strong>gestor</strong>. <strong>Colaboradores</strong> entram
           pelo link de convite. Painel de administrador da plataforma (e papéis avançados) vêm em versão futura.
         </p>
         <Link
           to="/"
-          className="mt-4 inline-block text-sm text-slate-600 hover:text-slate-900"
+          className="mt-4 inline-block text-sm text-ink-muted hover:text-ink"
         >
           Voltar
         </Link>
