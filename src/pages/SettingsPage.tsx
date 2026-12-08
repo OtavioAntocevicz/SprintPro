@@ -405,9 +405,9 @@ export function SettingsPage() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
-        <nav aria-label="Seções de configurações" className="lg:sticky lg:top-24 lg:self-start">
-          <ul className="flex gap-1 overflow-x-auto lg:flex-col">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+        <nav aria-label="Seções de configurações" className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+          <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 lg:flex-col lg:pb-0">
             {SETTINGS_TABS.map((item) => (
               <li key={item.id}>
                 <button

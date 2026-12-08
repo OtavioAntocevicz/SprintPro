@@ -109,7 +109,7 @@ export function ReportsPage() {
       <section className="mb-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight">Relatórios</h1>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Relatórios</h1>
             <p className="text-ink-subtle">
               Conclusões usam a data de finalização; demais status usam a data de criação.
             </p>
@@ -156,7 +156,7 @@ export function ReportsPage() {
       </section>
 
       <section className="mt-6 rounded-panel border border-line bg-surface">
-        <div className="grid grid-cols-4 border-b border-line px-5 py-3 text-xs font-semibold text-ink-subtle">
+        <div className="grid grid-cols-4 gap-2 border-b border-line px-4 py-3 sm:px-5 text-xs font-semibold text-ink-subtle">
           <p>Membro</p>
           <p>Tarefas atribuídas</p>
           <p>Concluídas</p>
@@ -164,8 +164,8 @@ export function ReportsPage() {
         </div>
         <div>
           {byMember.map((item) => (
-            <article key={item.id} className="grid grid-cols-4 items-center px-5 py-3 text-sm">
-              <p className="font-medium text-ink">{item.name}</p>
+            <article key={item.id} className="grid grid-cols-4 items-center gap-2 px-4 py-3 sm:px-5 text-sm">
+              <p className="min-w-0 truncate font-medium text-ink">{item.name}</p>
               <p>{item.total}</p>
               <p className="text-emerald-600 dark:text-emerald-400">{item.done}</p>
               <p className="text-ink-muted">{item.open}</p>
