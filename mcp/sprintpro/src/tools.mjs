@@ -2,7 +2,7 @@ import { toolResultFromHandler } from './handlers.mjs'
 
 /**
  * Registra as tools sprintpro_* num McpServer.
- * Compartilhado entre o MCP local (stdio, src/index.mjs) e o remoto (HTTP, api/lib/mcp-http.mjs).
+ * Compartilhado entre o MCP local (stdio, src/index.mjs) e o remoto (HTTP, api/_lib/mcp-http.mjs).
  * `z` é recebido por parâmetro para usar o zod instalado em quem chama (mcp/ ou api/).
  */
 export function registerTools(server, handlers, z) {

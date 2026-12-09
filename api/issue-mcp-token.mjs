@@ -11,7 +11,7 @@ import WebSocket from 'ws'
 import {
   createAgentConnection,
   ensureAgentConnectionsSchema,
-} from './lib/agent-connections.mjs'
+} from './_lib/agent-connections.mjs'
 
 neonConfig.webSocketConstructor = WebSocket
 

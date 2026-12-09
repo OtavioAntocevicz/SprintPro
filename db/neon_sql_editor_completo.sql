@@ -192,3 +192,18 @@ CREATE TABLE IF NOT EXISTS task_attachments (
   created_at        timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_task_attachments_task ON task_attachments (task_id);
+
+-- Anexos no Cloudflare R2: o arquivo pode ficar no R2 (só a chave no banco) ou no próprio banco.
+ALTER TABLE task_attachments
+  ADD COLUMN IF NOT EXISTS storage_provider text NOT NULL DEFAULT 'db',
+  ADD COLUMN IF NOT EXISTS storage_key text,
+  ALTER COLUMN data DROP NOT NULL;
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'task_attachments_storage_check') THEN
+    ALTER TABLE task_attachments ADD CONSTRAINT task_attachments_storage_check CHECK (
+      (storage_provider = 'db' AND data IS NOT NULL)
+      OR (storage_provider = 'r2' AND storage_key IS NOT NULL)
+    );
+  END IF;
+END $$;

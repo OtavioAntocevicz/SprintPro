@@ -200,6 +200,12 @@ O projeto usa frontend e API no **mesmo repositório**. O `vercel.json` roteia `
 |----------|-----------|
 | `SHOW_PASSWORD_RESET_LINK` | `true` — exibe link de reset na tela (temporário) |
 | `APP_URL` | URL pública do app (ex. `https://seu-app.vercel.app`) |
+| `R2_ACCOUNT_ID` | ID da conta Cloudflare — liga o armazenamento de anexos no R2 |
+| `R2_ACCESS_KEY_ID` | Access Key ID do token R2 (Object Read & Write) |
+| `R2_SECRET_ACCESS_KEY` | Secret Access Key do token R2 |
+| `R2_BUCKET` | Bucket dos anexos (padrão `sprintpro-anexos`) |
+
+Sem as variáveis `R2_*`, os anexos ficam no próprio Postgres. Com elas, os novos vão para o Cloudflare R2 e o banco guarda só a chave do objeto; os anexos antigos continuam abrindo normalmente.
 
 Não é necessário definir `VITE_API_URL` em produção — o frontend usa `/api` no mesmo domínio.
 
@@ -269,6 +275,12 @@ Após alterar variáveis, faça **Redeploy**.
 - `GET /api/tasks/:id/notes`
 - `POST /api/tasks/:id/notes`
 - `DELETE /api/tasks/:id/notes/:noteId`
+
+### Anexos de tarefa
+- `GET /api/tasks/:id/attachments`
+- `POST /api/tasks/:id/attachments` (corpo = arquivo bruto; nome no header `X-File-Name`; máx. 4 MB, 10 por tarefa)
+- `GET /api/tasks/:id/attachments/:attachmentId`
+- `DELETE /api/tasks/:id/attachments/:attachmentId`
 
 ### Organização
 - `GET /api/organization/members`
