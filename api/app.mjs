@@ -15,6 +15,7 @@ import {
   regenerateAgentConnectionToken,
   validateAgentConnection,
 } from './lib/agent-connections.mjs'
+import { ensureAttachmentsSchema, registerAttachmentRoutes } from './lib/attachments.mjs'
 import { isStrongPassword } from './lib/validate.mjs'
 import { registerMcpRoutes } from './lib/mcp-http.mjs'
 import { registerOAuthRoutes } from './lib/oauth-routes.mjs'
@@ -115,6 +116,7 @@ function mapTask(r) {
     assigneeName: r.assignee_name ?? undefined,
     favorite: Boolean(r.favorite),
     notesCount: Number(r.notes_count ?? 0),
+    attachmentsCount: Number(r.attachments_count ?? 0),
     assignedTo: r.assigned_to,
     createdAt: toIso(r.created_at),
     completedAt: r.completed_at ? toIso(r.completed_at) : undefined,
@@ -973,6 +975,7 @@ app.get('/api/boards/:boardId/tasks', authRequired, async (req, res) => {
   if (!requireOrgMatch(req, res, req.user.orgId)) return
   const { boardId } = req.params
   try {
+    await ensureAttachmentsSchema(pool)
     const b = await pool.query('SELECT id FROM boards WHERE id = $1 AND organization_id = $2', [
       boardId,
       req.user.orgId,
@@ -980,7 +983,8 @@ app.get('/api/boards/:boardId/tasks', authRequired, async (req, res) => {
     if (!b.rowCount) return res.status(404).json({ error: 'Quadro não encontrado.' })
     const { rows } = await pool.query(
       `SELECT t.*,
-              (SELECT COUNT(*)::int FROM task_notes tn WHERE tn.task_id = t.id) AS notes_count
+              (SELECT COUNT(*)::int FROM task_notes tn WHERE tn.task_id = t.id) AS notes_count,
+              (SELECT COUNT(*)::int FROM task_attachments ta WHERE ta.task_id = t.id) AS attachments_count
        FROM tasks t
        WHERE t.board_id = $1 AND t.organization_id = $2
          AND (
@@ -1000,9 +1004,11 @@ app.get('/api/boards/:boardId/tasks', authRequired, async (req, res) => {
 app.get('/api/organization/tasks', authRequired, async (req, res) => {
   if (!requireOrgMatch(req, res, req.user.orgId)) return
   try {
+    await ensureAttachmentsSchema(pool)
     const { rows } = await pool.query(
       `SELECT t.*,
-              (SELECT COUNT(*)::int FROM task_notes tn WHERE tn.task_id = t.id) AS notes_count
+              (SELECT COUNT(*)::int FROM task_notes tn WHERE tn.task_id = t.id) AS notes_count,
+              (SELECT COUNT(*)::int FROM task_attachments ta WHERE ta.task_id = t.id) AS attachments_count
        FROM tasks t
        WHERE t.organization_id = $1`,
       [req.user.orgId],
@@ -1017,9 +1023,11 @@ app.get('/api/organization/tasks', authRequired, async (req, res) => {
 app.get('/api/organization/completed-tasks', authRequired, async (req, res) => {
   if (!requireOrgMatch(req, res, req.user.orgId)) return
   try {
+    await ensureAttachmentsSchema(pool)
     const { rows } = await pool.query(
       `SELECT t.*,
-              (SELECT COUNT(*)::int FROM task_notes tn WHERE tn.task_id = t.id) AS notes_count
+              (SELECT COUNT(*)::int FROM task_notes tn WHERE tn.task_id = t.id) AS notes_count,
+              (SELECT COUNT(*)::int FROM task_attachments ta WHERE ta.task_id = t.id) AS attachments_count
        FROM tasks t
        WHERE t.organization_id = $1 AND t.status = 'done'
        ORDER BY t.completed_at DESC NULLS LAST, t.created_at DESC`,
@@ -1629,12 +1637,16 @@ function appUrlFor(req) {
 
 registerOAuthRoutes(app, { pool, jwtSecret: JWT_SECRET, authRequired, baseUrlFor, appUrlFor })
 registerMcpRoutes(app, { authRequired, baseUrlFor })
+registerAttachmentRoutes(app, { pool, authRequired })
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'Não encontrado' })
 })
 
 app.use((err, req, res, _next) => {
+  if (err?.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Arquivo grande demais (máx. 4 MB).' })
+  }
   console.error(`[${req.requestId ?? '—'}]`, err)
   if (!IS_PROD && err?.stack) {
     console.error(err.stack)

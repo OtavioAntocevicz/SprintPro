@@ -14,6 +14,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { updateTask, updateTaskFavorite, updateTaskStatus } from '../services/apiData'
+import { PaperclipIcon } from './TaskAttachments'
 import { TaskEditModal } from './TaskEditModal'
 import { TaskNotesModal } from './TaskNotesModal'
 import { useAuthStore } from '../store/authStore'
@@ -113,6 +114,7 @@ function TaskCard({
 }) {
   const notesCount = task.notesCount ?? 0
   const hasNotes = notesCount > 0
+  const attachmentsCount = task.attachmentsCount ?? 0
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: task.id,
   })
@@ -207,6 +209,20 @@ function TaskCard({
           )}
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
+          {attachmentsCount > 0 && (
+            <button
+              type="button"
+              onMouseDown={stop}
+              onPointerDown={stop}
+              onClick={() => onOpenEdit(task)}
+              title={`${attachmentsCount} anexo(s)`}
+              aria-label={`Ver ${attachmentsCount} anexos`}
+              className="flex items-center gap-1 rounded-md px-1 py-0.5 text-ink hover:bg-sunken"
+            >
+              <PaperclipIcon className="h-3.5 w-3.5" />
+              <span className="font-medium">{attachmentsCount}</span>
+            </button>
+          )}
           <button
             type="button"
             onMouseDown={stop}
@@ -544,6 +560,7 @@ export function KanbanSection({
         onClose={() => setEditTask(null)}
         canDelete={appUser?.role === 'owner'}
         onDeleted={onLocalRemove}
+        onAttachmentsCountChange={(taskId, attachmentsCount) => onLocalPatch(taskId, { attachmentsCount })}
         onSaved={(updated) => {
           if (editTask) onTaskSaved(editTask, updated)
         }}

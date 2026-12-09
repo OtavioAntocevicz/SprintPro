@@ -178,3 +178,17 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS password_reset_jti text;
 -- INSERT INTO organizations (name, owner_id) VALUES ('Teste', '00000000-0000-0000-0000-000000000001') RETURNING id;
 -- INSERT INTO users (id, full_name, email, organization_id, role, password_hash)
 --   VALUES ('00000000-0000-0000-0000-000000000001', 'Teste', 'teste@exemplo.com', '<uuid-da-org-acima>', 'owner', 'hash_bcrypt_aqui');
+
+-- Anexos de tarefas (prints/arquivos). A API também cria esta tabela sozinha no primeiro uso.
+CREATE TABLE IF NOT EXISTS task_attachments (
+  id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  task_id           uuid NOT NULL REFERENCES tasks (id) ON DELETE CASCADE,
+  organization_id   uuid NOT NULL REFERENCES organizations (id) ON DELETE CASCADE,
+  uploaded_by       text REFERENCES users (id) ON DELETE SET NULL,
+  file_name         text NOT NULL,
+  mime_type         text NOT NULL,
+  size_bytes        integer NOT NULL,
+  data              bytea NOT NULL,
+  created_at        timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_task_attachments_task ON task_attachments (task_id);

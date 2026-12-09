@@ -1,10 +1,11 @@
-import { apiFetchJson } from '../lib/apiClient'
+import { apiFetchJson, apiFetchRaw } from '../lib/apiClient'
 import type {
   AgentConnection,
   AppUser,
   Board,
   Invite,
   Task,
+  TaskAttachment,
   TaskCategory,
   TaskNote,
   TaskStatus,
@@ -225,4 +226,28 @@ export async function sendPresenceHeartbeat() {
 
 export async function fetchOnlineUsers() {
   return apiFetchJson<AppUser[]>('GET', '/api/presence/online')
+}
+
+export async function fetchTaskAttachments(taskId: string) {
+  return apiFetchJson<TaskAttachment[]>('GET', `/api/tasks/${taskId}/attachments`)
+}
+
+export async function uploadTaskAttachment(taskId: string, file: File) {
+  const res = await apiFetchRaw('POST', `/api/tasks/${taskId}/attachments`, {
+    body: file,
+    headers: {
+      'Content-Type': file.type || 'application/octet-stream',
+      'X-File-Name': encodeURIComponent(file.name),
+    },
+  })
+  return (await res.json()) as TaskAttachment
+}
+
+export async function fetchTaskAttachmentBlob(taskId: string, attachmentId: string) {
+  const res = await apiFetchRaw('GET', `/api/tasks/${taskId}/attachments/${attachmentId}`)
+  return res.blob()
+}
+
+export async function deleteTaskAttachment(taskId: string, attachmentId: string) {
+  await apiFetchRaw('DELETE', `/api/tasks/${taskId}/attachments/${attachmentId}`)
 }
