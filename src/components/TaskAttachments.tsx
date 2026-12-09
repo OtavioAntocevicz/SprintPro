@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react'
 import { usePasteFiles } from '../hooks/usePasteFiles'
+import { AttachmentLightbox, type LightboxImage } from './AttachmentLightbox'
 import {
   deleteTaskAttachment,
   fetchTaskAttachmentBlob,
@@ -214,67 +215,49 @@ export function PendingAttachments({
   )
 }
 
-/** Miniatura que busca a imagem com o token (a rota exige Authorization). */
+/** Abre/baixa um anexo que não é imagem (PDF numa aba nova; o resto, download). */
+async function openNonImage(taskId: string, attachment: TaskAttachment) {
+  // Abre a aba já (evita bloqueio de pop-up) e preenche quando o arquivo chegar.
+  const isPdf = attachment.mimeType === 'application/pdf'
+  const win = isPdf ? window.open('', '_blank') : null
+  try {
+    const blob = await fetchTaskAttachmentBlob(taskId, attachment.id)
+    const blobUrl = URL.createObjectURL(blob)
+    if (isPdf) {
+      if (win) win.location.href = blobUrl
+      else window.location.href = blobUrl
+    } else {
+      const a = document.createElement('a')
+      a.href = blobUrl
+      a.download = attachment.fileName
+      a.click()
+    }
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000)
+  } catch {
+    win?.close()
+  }
+}
+
 function SavedTile({
-  taskId,
   attachment,
+  previewUrl,
   canRemove,
+  onOpen,
   onRemove,
 }: {
-  taskId: string
   attachment: TaskAttachment
+  previewUrl?: string
   canRemove: boolean
-  onRemove: () => void
+  onOpen: () => void
+  onRemove: () => Promise<void>
 }) {
-  const [url, setUrl] = useState<string>()
   const [removing, setRemoving] = useState(false)
-  const isImage = isImageType(attachment.mimeType)
-
-  useEffect(() => {
-    if (!isImage) return
-    let alive = true
-    let objectUrl: string | undefined
-    fetchTaskAttachmentBlob(taskId, attachment.id)
-      .then((blob) => {
-        objectUrl = URL.createObjectURL(blob)
-        if (alive) setUrl(objectUrl)
-        else URL.revokeObjectURL(objectUrl)
-      })
-      .catch(() => undefined)
-    return () => {
-      alive = false
-      if (objectUrl) URL.revokeObjectURL(objectUrl)
-    }
-  }, [taskId, attachment.id, isImage])
-
-  async function open() {
-    // Abre a aba já (evita bloqueio de pop-up) e preenche quando o arquivo chegar.
-    const win = window.open('', '_blank')
-    try {
-      const blob = await fetchTaskAttachmentBlob(taskId, attachment.id)
-      const blobUrl = URL.createObjectURL(blob)
-      if (isImage || attachment.mimeType === 'application/pdf') {
-        if (win) win.location.href = blobUrl
-        else window.location.href = blobUrl
-      } else {
-        win?.close()
-        const a = document.createElement('a')
-        a.href = blobUrl
-        a.download = attachment.fileName
-        a.click()
-      }
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000)
-    } catch {
-      win?.close()
-    }
-  }
-
   return (
     <Tile
       name={attachment.fileName}
       meta={formatBytes(attachment.sizeBytes)}
-      previewUrl={url}
-      onOpen={() => void open()}
+      previewUrl={previewUrl}
+      onOpen={onOpen}
       disabled={removing}
       removeLabel={`Excluir ${attachment.fileName}`}
       onRemove={
@@ -283,8 +266,7 @@ function SavedTile({
               if (!window.confirm(`Excluir o anexo "${attachment.fileName}"?`)) return
               setRemoving(true)
               try {
-                await deleteTaskAttachment(taskId, attachment.id)
-                onRemove()
+                await onRemove()
               } finally {
                 setRemoving(false)
               }
@@ -295,25 +277,87 @@ function SavedTile({
   )
 }
 
-/** Anexos de uma tarefa existente: lista, envia na hora e exclui. */
+/** Card grande da galeria (modo leitura, ex.: modal de anotações). */
+function GalleryItem({
+  attachment,
+  previewUrl,
+  onOpen,
+}: {
+  attachment: TaskAttachment
+  previewUrl?: string
+  onOpen: () => void
+}) {
+  const isImage = isImageType(attachment.mimeType)
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={onOpen}
+        title={isImage ? `Ampliar ${attachment.fileName}` : `Abrir ${attachment.fileName}`}
+        className="group block w-full overflow-hidden rounded-card border border-line bg-surface text-left transition hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/40"
+      >
+        <span className="relative grid aspect-[4/3] w-full place-items-center overflow-hidden bg-sunken text-ink-subtle">
+          {isImage ? (
+            previewUrl ? (
+              <img
+                src={previewUrl}
+                alt={attachment.fileName}
+                className="h-full w-full object-cover transition duration-200 group-hover:scale-[1.03]"
+              />
+            ) : (
+              <span className="h-full w-full animate-pulse bg-sunken" aria-hidden="true" />
+            )
+          ) : (
+            <FileIcon />
+          )}
+          {isImage && (
+            <span className="absolute bottom-1.5 right-1.5 grid h-7 w-7 place-items-center rounded-full bg-black/55 text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          )}
+        </span>
+        <span className="block truncate px-2 pt-1.5 text-xs font-medium text-ink">{attachment.fileName}</span>
+        <span className="block px-2 pb-1.5 text-[11px] text-ink-subtle">{formatBytes(attachment.sizeBytes)}</span>
+      </button>
+    </li>
+  )
+}
+
+/**
+ * Anexos de uma tarefa existente.
+ * - padrão: lista com envio (botão/arrastar/Ctrl+V) e exclusão;
+ * - `readOnly`: galeria só para ver (não aparece nada se a tarefa não tiver anexos).
+ * Clicar numa imagem abre o visualizador em tela cheia.
+ */
 export function TaskAttachmentsPanel({
   taskId,
   enabled,
   currentUserId,
   isOwner,
   onCountChange,
+  readOnly = false,
+  heading,
 }: {
   taskId: string
   enabled: boolean
   currentUserId?: string
   isOwner: boolean
   onCountChange?: (count: number) => void
+  readOnly?: boolean
+  /** Título mostrado acima da galeria no modo leitura. */
+  heading?: ReactNode
 }) {
   const [items, setItems] = useState<TaskAttachment[]>([])
   const [loading, setLoading] = useState(true)
   const [uploading, setUploading] = useState('')
   const [error, setError] = useState('')
+  const [urls, setUrls] = useState<Record<string, string>>({})
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null)
   const countCb = useRef(onCountChange)
+  const urlsRef = useRef<Record<string, string>>({})
+  const requested = useRef(new Set<string>())
   useEffect(() => {
     countCb.current = onCountChange
   }, [onCountChange])
@@ -330,6 +374,28 @@ export function TaskAttachmentsPanel({
       alive = false
     }
   }, [taskId])
+
+  // Baixa cada imagem uma vez (a rota exige o token) e reaproveita na miniatura e no visualizador.
+  useEffect(() => {
+    for (const att of items) {
+      if (!isImageType(att.mimeType) || requested.current.has(att.id)) continue
+      requested.current.add(att.id)
+      fetchTaskAttachmentBlob(taskId, att.id)
+        .then((blob) => {
+          const url = URL.createObjectURL(blob)
+          urlsRef.current[att.id] = url
+          setUrls((prev) => ({ ...prev, [att.id]: url }))
+        })
+        .catch(() => requested.current.delete(att.id))
+    }
+  }, [items, taskId])
+
+  useEffect(
+    () => () => {
+      Object.values(urlsRef.current).forEach((u) => URL.revokeObjectURL(u))
+    },
+    [],
+  )
 
   const update = useCallback((next: TaskAttachment[]) => {
     setItems(next)
@@ -355,7 +421,55 @@ export function TaskAttachmentsPanel({
     },
     [items, taskId, update],
   )
-  usePasteFiles(enabled && !uploading, (files) => void add(files))
+  usePasteFiles(!readOnly && enabled && !uploading && viewerIndex === null, (files) => void add(files))
+
+  const images: LightboxImage[] = items
+    .filter((a) => isImageType(a.mimeType) && urls[a.id])
+    .map((a) => ({ id: a.id, url: urls[a.id], fileName: a.fileName }))
+
+  function open(att: TaskAttachment) {
+    if (isImageType(att.mimeType)) {
+      const idx = images.findIndex((img) => img.id === att.id)
+      if (idx >= 0) setViewerIndex(idx)
+      return
+    }
+    void openNonImage(taskId, att)
+  }
+
+  async function remove(att: TaskAttachment) {
+    await deleteTaskAttachment(taskId, att.id)
+    const url = urlsRef.current[att.id]
+    if (url) {
+      URL.revokeObjectURL(url)
+      delete urlsRef.current[att.id]
+    }
+    update(items.filter((x) => x.id !== att.id))
+  }
+
+  const viewer =
+    viewerIndex !== null && images[viewerIndex] ? (
+      <AttachmentLightbox
+        images={images}
+        index={viewerIndex}
+        onIndexChange={setViewerIndex}
+        onClose={() => setViewerIndex(null)}
+      />
+    ) : null
+
+  if (readOnly) {
+    if (loading || items.length === 0) return error ? <p className="text-xs text-red-600 dark:text-red-400">{error}</p> : null
+    return (
+      <div>
+        {heading}
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-label="Anexos da tarefa">
+          {items.map((att) => (
+            <GalleryItem key={att.id} attachment={att} previewUrl={urls[att.id]} onOpen={() => open(att)} />
+          ))}
+        </ul>
+        {viewer}
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-2">
@@ -374,15 +488,17 @@ export function TaskAttachmentsPanel({
             {items.map((att) => (
               <SavedTile
                 key={att.id}
-                taskId={taskId}
                 attachment={att}
+                previewUrl={urls[att.id]}
                 canRemove={isOwner || att.uploadedBy === currentUserId}
-                onRemove={() => update(items.filter((x) => x.id !== att.id))}
+                onOpen={() => open(att)}
+                onRemove={() => remove(att)}
               />
             ))}
           </ul>
         )
       )}
+      {viewer}
     </div>
   )
 }
