@@ -33,6 +33,27 @@ function apiBase() {
   return (import.meta.env.VITE_API_URL as string) || ''
 }
 
+/** Requisição com corpo binário/resposta binária (anexos). Lança ApiError como apiFetchJson. */
+export async function apiFetchRaw(
+  method: string,
+  path: string,
+  init: { body?: BodyInit; headers?: Record<string, string> } = {},
+): Promise<Response> {
+  const token = getToken()
+  const headers: Record<string, string> = { ...init.headers }
+  if (token) headers['Authorization'] = `Bearer ${token}`
+  const res = await fetch(`${apiBase()}${path}`, { method, headers, body: init.body })
+  if (res.status === 401 && token) {
+    clearToken()
+    window.dispatchEvent(new CustomEvent('sprintpro:session-expired'))
+  }
+  if (!res.ok) {
+    const j = (await res.json().catch(() => ({}))) as { error?: string }
+    throw new ApiError(j.error || `Erro ${res.status}`, res.status)
+  }
+  return res
+}
+
 export async function apiFetchJson<T>(method: string, path: string, body?: unknown): Promise<T> {
   const token = getToken()
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }

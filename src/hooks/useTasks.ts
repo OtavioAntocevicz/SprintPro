@@ -11,6 +11,7 @@ export type TaskLocalPatch = Partial<
     | 'status'
     | 'favorite'
     | 'notesCount'
+    | 'attachmentsCount'
     | 'title'
     | 'description'
     | 'label'

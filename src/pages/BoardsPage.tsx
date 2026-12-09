@@ -4,6 +4,7 @@ import { ErrorBlock, LoadingBlock } from '../components/AsyncState'
 import { BoardTaskFilters } from '../components/BoardTaskFilters'
 import { KanbanSection } from '../components/KanbanSection'
 import { Layout } from '../components/Layout'
+import { PendingAttachments } from '../components/TaskAttachments'
 import {
   DropdownMenu,
   IconDots,
@@ -22,6 +23,7 @@ import {
   fetchMembers,
   updateBoard,
   updateBoardFeatured,
+  uploadTaskAttachment,
 } from '../services/apiData'
 import { useAuthStore } from '../store/authStore'
 import { useHeaderSearchStore } from '../store/headerSearchStore'
@@ -91,6 +93,8 @@ export function BoardsPage() {
   const [members, setMembers] = useState<AppUser[]>([])
   const [categories, setCategories] = useState<TaskCategory[]>([])
   const [assigneeId, setAssigneeId] = useState('')
+  const [pendingFiles, setPendingFiles] = useState<File[]>([])
+  const [submitProgress, setSubmitProgress] = useState('')
   const [taskFilters, setTaskFilters] = useState<TaskFilters>(() => initialFilters(searchParams))
   const headerQuery = useHeaderSearchStore((s) => s.query)
   const setHeaderQuery = useHeaderSearchStore((s) => s.setQuery)
@@ -176,6 +180,7 @@ export function BoardsPage() {
   function closeTaskModal() {
     setShowTaskModal(false)
     setSubmitError('')
+    setPendingFiles([])
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -220,7 +225,7 @@ export function BoardsPage() {
         navigate(`/boards/${created.id}`)
       }
       const assignee = members.find((m) => m.id === assigneeId)
-      await createTask({
+      const createdTask = await createTask({
         title: title.trim(),
         description: description.trim(),
         label: resolvedLabel,
@@ -232,6 +237,22 @@ export function BoardsPage() {
         assignedTo: assigneeId,
       })
       setLastAssigneeId(appUser.organizationId, assigneeId)
+      const failed: string[] = []
+      for (const [i, file] of pendingFiles.entries()) {
+        setSubmitProgress(`Enviando anexo ${i + 1} de ${pendingFiles.length}...`)
+        try {
+          await uploadTaskAttachment(createdTask.id, file)
+        } catch (err) {
+          failed.push(`${file.name} (${err instanceof Error ? err.message : 'erro'})`)
+        }
+      }
+      setSubmitProgress('')
+      if (failed.length) {
+        setBoardActionError(
+          `Tarefa criada, mas estes anexos não foram salvos: ${failed.join('; ')}. Abra a tarefa para tentar de novo.`,
+        )
+      }
+      setPendingFiles([])
       if (activeBoardIdForTask !== activeBoardId) {
         // Criada em outro quadro: leva o usuário até lá para ver a tarefa.
         navigate(`/boards/${activeBoardIdForTask}`)
@@ -249,6 +270,7 @@ export function BoardsPage() {
       setSubmitError(error instanceof Error ? error.message : 'Falha ao criar tarefa.')
     } finally {
       setIsSubmitting(false)
+      setSubmitProgress('')
     }
   }
 
@@ -461,7 +483,7 @@ export function BoardsPage() {
               Cancelar
             </button>
             <button type="submit" form="new-task-form" disabled={isSubmitting} className={buttonClass.primary}>
-              {isSubmitting ? 'Criando...' : 'Criar tarefa'}
+              {isSubmitting ? submitProgress || 'Criando...' : 'Criar tarefa'}
             </button>
           </>
         }
@@ -584,6 +606,15 @@ export function BoardsPage() {
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
               className={inputClass}
+            />
+          </div>
+          <div className="md:col-span-2">
+            <span className={labelClass}>Anexos</span>
+            <PendingAttachments
+              files={pendingFiles}
+              onChange={setPendingFiles}
+              enabled={showTaskModal}
+              disabled={isSubmitting}
             />
           </div>
         </form>

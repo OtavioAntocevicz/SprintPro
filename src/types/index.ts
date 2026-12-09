@@ -77,7 +77,18 @@ export interface Task {
   assigneeName?: string
   favorite?: boolean
   notesCount?: number
+  attachmentsCount?: number
   assignedTo: string | null
   createdAt: string
   completedAt?: string
+}
+
+export interface TaskAttachment {
+  id: string
+  taskId: string
+  fileName: string
+  mimeType: string
+  sizeBytes: number
+  uploadedBy: string | null
+  createdAt: string
 }

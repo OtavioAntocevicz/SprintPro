@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { deleteTask, updateTask } from '../services/apiData'
 import type { AppUser, Board, Task, TaskCategory } from '../types'
+import { useAuthStore } from '../store/authStore'
+import { TaskAttachmentsPanel } from './TaskAttachments'
 import { Modal } from './ui'
 import { buttonClass, inputClass, labelClass } from './uiStyles'
 
@@ -18,6 +20,8 @@ type Props = {
   /** Exibe a lixeira (a API só permite exclusão pelo gestor). */
   canDelete?: boolean
   onDeleted?: (taskId: string) => void
+  /** Avisa o quadro quando anexos são enviados/excluídos (atualiza o contador do card). */
+  onAttachmentsCountChange?: (taskId: string, count: number) => void
 }
 
 export function TaskEditModal({
@@ -30,7 +34,9 @@ export function TaskEditModal({
   onSaved,
   canDelete = false,
   onDeleted,
+  onAttachmentsCountChange,
 }: Props) {
+  const appUser = useAuthStore((state) => state.appUser)
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [categorySelect, setCategorySelect] = useState(OTHER_CATEGORY)
@@ -317,6 +323,16 @@ export function TaskEditModal({
             )}
           </div>
         )}
+        <div className="md:col-span-2">
+          <span className={labelClass}>Anexos</span>
+          <TaskAttachmentsPanel
+            taskId={taskId}
+            enabled={open && !busy}
+            currentUserId={appUser?.id}
+            isOwner={appUser?.role === 'owner'}
+            onCountChange={(count) => onAttachmentsCountChange?.(taskId, count)}
+          />
+        </div>
       </form>
     </Modal>
   )
