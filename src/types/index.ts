@@ -90,5 +90,7 @@ export interface TaskAttachment {
   mimeType: string
   sizeBytes: number
   uploadedBy: string | null
+  /** Onde o arquivo está guardado: no Postgres ou no Cloudflare R2. */
+  storage?: 'db' | 'r2'
   createdAt: string
 }

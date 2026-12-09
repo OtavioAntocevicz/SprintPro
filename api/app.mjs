@@ -15,7 +15,12 @@ import {
   regenerateAgentConnectionToken,
   validateAgentConnection,
 } from './lib/agent-connections.mjs'
-import { ensureAttachmentsSchema, registerAttachmentRoutes } from './lib/attachments.mjs'
+import {
+  collectR2Keys,
+  ensureAttachmentsSchema,
+  purgeR2Keys,
+  registerAttachmentRoutes,
+} from './lib/attachments.mjs'
 import { isStrongPassword } from './lib/validate.mjs'
 import { registerMcpRoutes } from './lib/mcp-http.mjs'
 import { registerOAuthRoutes } from './lib/oauth-routes.mjs'
@@ -862,8 +867,10 @@ app.delete('/api/settings/account', authRequired, async (req, res) => {
       await client.query('ROLLBACK')
       return res.status(404).json({ error: 'Organização principal não encontrada.' })
     }
+    const r2Keys = await collectR2Keys(pool, 'organization_id = $1', [req.user.orgId])
     await client.query('DELETE FROM organizations WHERE id = $1', [req.user.orgId])
     await client.query('COMMIT')
+    await purgeR2Keys(r2Keys)
     return res.status(204).send()
   } catch (e) {
     await client.query('ROLLBACK').catch(() => {})
@@ -959,11 +966,17 @@ app.delete('/api/boards/:id', authRequired, async (req, res) => {
     if (Number(count.rows[0]?.total ?? 0) <= 1) {
       return res.status(400).json({ error: 'Não é possível excluir o único quadro da organização.' })
     }
+    const r2Keys = await collectR2Keys(
+      pool,
+      'organization_id = $1 AND task_id IN (SELECT id FROM tasks WHERE board_id = $2)',
+      [req.user.orgId, boardId],
+    )
     const { rowCount } = await pool.query(
       'DELETE FROM boards WHERE id = $1 AND organization_id = $2',
       [boardId, req.user.orgId],
     )
     if (!rowCount) return res.status(404).json({ error: 'Quadro não encontrado.' })
+    await purgeR2Keys(r2Keys)
     return res.status(204).send()
   } catch (e) {
     console.error(e)
@@ -1344,7 +1357,9 @@ app.delete('/api/tasks/:id', authRequired, async (req, res) => {
     if (!check.rowCount) {
       return res.status(404).json({ error: 'Tarefa não encontrada.' })
     }
+    const r2Keys = await collectR2Keys(pool, 'task_id = $1', [taskId])
     await pool.query('DELETE FROM tasks WHERE id = $1 AND organization_id = $2', [taskId, req.user.orgId])
+    await purgeR2Keys(r2Keys)
     return res.status(204).send()
   } catch (e) {
     console.error(e)
