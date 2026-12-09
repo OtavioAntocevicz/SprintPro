@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { addTaskNote, deleteTaskNote, fetchTaskNotes } from '../services/apiData'
 import { useAuthStore } from '../store/authStore'
 import type { Task, TaskNote } from '../types'
+import { TaskAttachmentsPanel } from './TaskAttachments'
 import { Avatar, Modal } from './ui'
 import { buttonClass, inputClass, labelClass } from './uiStyles'
 
@@ -112,6 +113,23 @@ export function TaskNotesModal({ task, open, onClose, onNotesCountChange }: Prop
         <div className="mb-4 rounded-control border border-line bg-canvas p-3">
           <p className="text-xs font-medium text-ink-subtle">Descrição</p>
           <p className="mt-1 whitespace-pre-wrap text-sm text-ink-muted">{taskDescription}</p>
+        </div>
+      )}
+
+      {(task.attachmentsCount ?? 0) > 0 && (
+        <div className="mb-4">
+          <TaskAttachmentsPanel
+            taskId={task.id}
+            enabled={open}
+            readOnly
+            isOwner={appUser?.role === 'owner'}
+            currentUserId={appUser?.id}
+            heading={
+              <p className="mb-2 text-xs font-semibold text-ink-subtle">
+                Anexos ({task.attachmentsCount})
+              </p>
+            }
+          />
         </div>
       )}
 
