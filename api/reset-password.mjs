@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { neonConfig, Pool } from '@neondatabase/serverless'
 import WebSocket from 'ws'
-import { isStrongPassword } from './lib/validate.mjs'
+import { isStrongPassword } from './_lib/validate.mjs'
 
 neonConfig.webSocketConstructor = WebSocket
 

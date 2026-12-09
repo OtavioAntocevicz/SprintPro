@@ -14,16 +14,16 @@ import {
   mapAgentConnection,
   regenerateAgentConnectionToken,
   validateAgentConnection,
-} from './lib/agent-connections.mjs'
+} from './_lib/agent-connections.mjs'
 import {
   collectR2Keys,
   ensureAttachmentsSchema,
   purgeR2Keys,
   registerAttachmentRoutes,
-} from './lib/attachments.mjs'
-import { isStrongPassword } from './lib/validate.mjs'
-import { registerMcpRoutes } from './lib/mcp-http.mjs'
-import { registerOAuthRoutes } from './lib/oauth-routes.mjs'
+} from './_lib/attachments.mjs'
+import { isStrongPassword } from './_lib/validate.mjs'
+import { registerMcpRoutes } from './_lib/mcp-http.mjs'
+import { registerOAuthRoutes } from './_lib/oauth-routes.mjs'
 
 neonConfig.webSocketConstructor = WebSocket
 
